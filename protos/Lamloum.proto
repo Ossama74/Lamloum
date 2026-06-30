@@ -1,0 +1,4671 @@
+#VRML_SIM R2025a utf8
+
+PROTO Lamloum [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "Lamloum"
+  field SFString controller "swarm_logic"
+  field SFBool supervisor FALSE
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    supervisor IS supervisor
+    contactMaterial "Lamloum"
+    children [
+      # Coordinate convention: +X front, +Y left, +Z up. Cylinder axes are local +Z in R2025a.
+
+      # Material registry. These tiny shapes are inside the sealed chassis and are not visible externally.
+      Transform {
+        translation 0 0 0.067500
+        children [
+          Shape { appearance DEF CHASSIS PBRAppearance { baseColor 0.020 0.022 0.023 roughness 0.80 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF COVER PBRAppearance { baseColor 0.040 0.042 0.043 roughness 0.72 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF TRIM PBRAppearance { baseColor 0.010 0.011 0.012 roughness 0.88 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF SCREW PBRAppearance { baseColor 0.260 0.250 0.220 roughness 0.42 metalness 0.60 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF METAL PBRAppearance { baseColor 0.640 0.600 0.510 roughness 0.30 metalness 0.78 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF CONNECTOR PBRAppearance { baseColor 0.820 0.810 0.710 roughness 0.45 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF CONTACT PBRAppearance { baseColor 0.760 0.540 0.180 roughness 0.28 metalness 0.82 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF BLACK PBRAppearance { baseColor 0.004 0.005 0.006 roughness 0.45 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF TIRE PBRAppearance { baseColor 0.045 0.044 0.040 roughness 0.96 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF TREAD PBRAppearance { baseColor 0.022 0.023 0.022 roughness 0.98 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF HUB PBRAppearance { baseColor 0.860 0.840 0.750 roughness 0.62 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF HUB_BOLT PBRAppearance { baseColor 0.390 0.280 0.110 roughness 0.38 metalness 0.72 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF SENSOR_RING PBRAppearance { baseColor 0.018 0.019 0.018 roughness 0.52 metalness 0.26 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF SENSOR_FACE PBRAppearance { baseColor 0.055 0.056 0.054 roughness 0.84 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF PSD_BODY PBRAppearance { baseColor 0.075 0.080 0.078 roughness 0.58 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF LENS PBRAppearance { baseColor 0.002 0.003 0.004 roughness 0.20 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF LED_FRONT PBRAppearance { baseColor 0.800 0.830 0.920 roughness 0.10 metalness 0.00 emissiveColor 0.12 0.14 0.20 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF LED_REAR PBRAppearance { baseColor 0.850 0.045 0.035 roughness 0.10 metalness 0.00 emissiveColor 0.36 0.00 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF CAMERA_WHITE PBRAppearance { baseColor 0.830 0.840 0.810 roughness 0.40 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF CAMERA_GRAY PBRAppearance { baseColor 0.020 0.022 0.023 roughness 0.80 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF LIDAR_TOP PBRAppearance { baseColor 0.105 0.108 0.105 roughness 0.54 metalness 0.10 } geometry Box { size 0.0001 0.0001 0.0001 } }
+          Shape { appearance DEF GRIPPER PBRAppearance { baseColor 0.025 0.027 0.029 roughness 0.70 metalness 0.00 } geometry Box { size 0.0001 0.0001 0.0001 } }
+        ]
+      }
+
+      # Lower sealed HBE-RoboCAR chassis: underside is exactly 0.030 m above the ground.
+      Transform {
+        translation 0.000000 0.000000 0.067500
+        children [
+          Shape { appearance USE CHASSIS geometry Box { size 0.310000 0.215000 0.075000 } }
+        ]
+      }
+      Transform {
+        translation 0.000000 0.000000 0.109500
+        children [
+          Shape { appearance USE COVER geometry Box { size 0.322000 0.227000 0.005000 } }
+        ]
+      }
+      Transform {
+        translation 0.160000 0.000000 0.064000
+        children [
+          Shape { appearance USE TRIM geometry Box { size 0.010000 0.225000 0.056000 } }
+        ]
+      }
+      Transform {
+        translation -0.160000 0.000000 0.064000
+        children [
+          Shape { appearance USE TRIM geometry Box { size 0.010000 0.225000 0.056000 } }
+        ]
+      }
+      Transform {
+        translation 0.000000 0.117000 0.057000
+        children [
+          Shape { appearance USE TRIM geometry Box { size 0.286000 0.013000 0.041000 } }
+        ]
+      }
+      Transform {
+        translation 0.000000 -0.117000 0.057000
+        children [
+          Shape { appearance USE TRIM geometry Box { size 0.286000 0.013000 0.041000 } }
+        ]
+      }
+
+      # Top-cover fasteners.
+      Transform {
+        translation -0.132000 -0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.132000 -0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation -0.132000 0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.132000 0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation -0.080000 -0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.080000 -0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation -0.080000 0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.080000 0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation -0.020000 -0.090000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.020000 -0.090000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation -0.020000 0.090000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation -0.020000 0.090000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.040000 -0.090000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.040000 -0.090000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.040000 0.090000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.040000 0.090000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.104000 -0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.104000 -0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.104000 0.088000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.104000 0.088000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.132000 -0.060000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.132000 -0.060000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+      Transform {
+        translation 0.132000 0.060000 0.113000
+        children [
+          Shape { appearance USE SCREW geometry Cylinder { radius 0.004000 height 0.002500 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.132000 0.060000 0.114350
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.004700 0.000750 0.000350 } }
+          Shape { appearance USE BLACK geometry Box { size 0.000750 0.004700 0.000350 } }
+        ]
+      }
+
+      # Four physical standoffs for the optional Lamloum sensor rig.
+      Transform {
+        translation -0.095000 -0.073000 0.131500
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004200 height 0.040000 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation -0.095000 -0.073000 0.152200
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.004800 height 0.001400 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation -0.095000 0.073000 0.131500
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004200 height 0.040000 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation -0.095000 0.073000 0.152200
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.004800 height 0.001400 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation 0.095000 -0.073000 0.131500
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004200 height 0.040000 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation 0.095000 -0.073000 0.152200
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.004800 height 0.001400 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation 0.095000 0.073000 0.131500
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004200 height 0.040000 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation 0.095000 0.073000 0.152200
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.004800 height 0.001400 subdivision 20 } }
+        ]
+      }
+
+      # Real HBE-RoboCAR top-panel layout. These are visual-only parts mounted directly on the cover.
+      # The physical panel uses +X as FRONT, +Y as the robot's left, and +Z as up.
+
+      # Wireless Network bay: printed white frame, recessed dark bay, and the vertical expansion connector.
+      Transform {
+        translation 0.073000 0.000000 0.112800
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.076000 0.094000 0.000400 } }
+        ]
+      }
+      Transform {
+        translation 0.035000 0.000000 0.113150
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.001000 0.096000 0.000500 } }
+        ]
+      }
+      Transform {
+        translation 0.111000 0.000000 0.113150
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.001000 0.096000 0.000500 } }
+        ]
+      }
+      Transform {
+        translation 0.073000 -0.047000 0.113150
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.078000 0.001000 0.000500 } }
+        ]
+      }
+      Transform {
+        translation 0.073000 0.047000 0.113150
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.078000 0.001000 0.000500 } }
+        ]
+      }
+      Transform {
+        translation 0.075000 0.021000 0.115000
+        children [
+          Shape { appearance USE CONNECTOR geometry Box { size 0.045000 0.008000 0.005000 } }
+          Shape { appearance USE CONTACT geometry Box { size 0.037000 0.004000 0.005800 } }
+        ]
+      }
+      Transform {
+        translation 0.053000 -0.027000 0.114100
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.002100 height 0.001400 subdivision 16 } }
+        ]
+      }
+      Transform {
+        translation 0.093000 -0.027000 0.114100
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.002100 height 0.001400 subdivision 16 } }
+        ]
+      }
+
+      # Left-front voltmeter: the three windows are vertical along the front-to-rear X direction.
+      Transform {
+        translation 0.020000 0.088000 0.114800
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.045000 0.020000 0.005000 } }
+        ]
+      }
+      Transform {
+        translation 0.034000 0.088000 0.117550
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.008000 0.011000 0.000550 } }
+        ]
+      }
+      Transform {
+        translation 0.020000 0.088000 0.117550
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.008000 0.011000 0.000550 } }
+        ]
+      }
+      Transform {
+        translation 0.006000 0.088000 0.117550
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.008000 0.011000 0.000550 } }
+        ]
+      }
+
+      # Adapter / Charge / Battery input sockets on the left side of the panel.
+      Transform {
+        translation 0.096000 0.071000 0.114800
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004800 height 0.003800 subdivision 24 } }
+          Transform { translation 0 0 0.002200 children [ Shape { appearance USE BLACK geometry Cylinder { radius 0.002800 height 0.000700 subdivision 20 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.066000 0.071000 0.114800
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004800 height 0.003800 subdivision 24 } }
+          Transform { translation 0 0 0.002200 children [ Shape { appearance USE BLACK geometry Cylinder { radius 0.002800 height 0.000700 subdivision 20 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.036000 0.071000 0.114800
+        children [
+          Shape { appearance USE METAL geometry Cylinder { radius 0.004800 height 0.003800 subdivision 24 } }
+          Transform { translation 0 0 0.002200 children [ Shape { appearance USE BLACK geometry Cylinder { radius 0.002800 height 0.000700 subdivision 20 } } ] }
+        ]
+      }
+
+      # Center front extension connector below the HBE-ROBOCAR title.
+      Transform {
+        translation 0.006000 0.000000 0.114700
+        children [
+          Shape { appearance USE CONNECTOR geometry Box { size 0.014000 0.046000 0.005000 } }
+          Shape { appearance USE CONTACT geometry Box { size 0.010000 0.037000 0.005700 } }
+        ]
+      }
+
+      # Program connector on the right-front edge.
+      Transform {
+        translation 0.011000 -0.086000 0.114700
+        children [
+          Shape { appearance USE CONNECTOR geometry Box { size 0.014000 0.030000 0.005000 } }
+          Shape { appearance USE CONTACT geometry Box { size 0.010000 0.023000 0.005700 } }
+        ]
+      }
+
+      # Power LED and reset pushbutton: two separate flush round controls.
+      Transform {
+        translation -0.026000 -0.063000 0.115000
+        children [
+          Shape { appearance USE LED_REAR geometry Cylinder { radius 0.004000 height 0.003000 subdivision 20 } }
+        ]
+      }
+      Transform {
+        translation -0.026000 -0.081000 0.115000
+        children [
+          Shape { appearance USE BLACK geometry Cylinder { radius 0.004200 height 0.003000 subdivision 20 } }
+        ]
+      }
+
+      # Rocker power switch at the rear-right position.
+      Transform {
+        translation -0.074000 -0.082000 0.114800
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.034000 0.022000 0.005500 } }
+          Transform {
+            translation 0.003000 0.000000 0.003400
+            rotation 0.000000 1.000000 0.000000 -0.180000
+            children [
+              Shape { appearance USE COVER geometry Box { size 0.023000 0.013000 0.002300 } }
+            ]
+          }
+        ]
+      }
+
+      # Rear extension connector, centered across the rear portion of the real top panel.
+      Transform {
+        translation -0.114000 0.000000 0.114700
+        children [
+          Shape { appearance USE CONNECTOR geometry Box { size 0.014000 0.060000 0.005000 } }
+          Shape { appearance USE CONTACT geometry Box { size 0.010000 0.050000 0.005700 } }
+        ]
+      }
+
+      # Printed front-direction mark represented as a thin non-collision arrow on the cover.
+      Transform {
+        translation -0.030000 0.000000 0.113180
+        children [
+          Shape { appearance USE CAMERA_WHITE geometry Box { size 0.022000 0.005000 0.000420 } }
+          Transform { translation 0.011000 0.006000 0 children [ Shape { appearance USE CAMERA_WHITE geometry Box { size 0.010000 0.005000 0.000420 } } ] }
+          Transform { translation 0.011000 -0.006000 0 children [ Shape { appearance USE CAMERA_WHITE geometry Box { size 0.010000 0.005000 0.000420 } } ] }
+        ]
+      }
+
+      # Front optical hardware: two white LEDs, two physical ultrasonic modules, and the central Sharp PSD housing.
+      Transform {
+        translation 0.166000 -0.086000 0.060000
+        children [
+          Shape { appearance USE LED_FRONT geometry Sphere { radius 0.010000 subdivision 3 } }
+        ]
+      }
+      Transform {
+        translation 0.166000 0.086000 0.060000
+        children [
+          Shape { appearance USE LED_FRONT geometry Sphere { radius 0.010000 subdivision 3 } }
+        ]
+      }
+      Transform {
+        translation 0.165000 -0.050000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.165000 -0.028000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.165000 0.028000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.165000 0.050000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation -0.165000 -0.050000 0.060000
+        rotation 0.000000 1.000000 0.000000 -1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation -0.165000 -0.028000 0.060000
+        rotation 0.000000 1.000000 0.000000 -1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation -0.165000 0.028000 0.060000
+        rotation 0.000000 1.000000 0.000000 -1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation -0.165000 0.050000 0.060000
+        rotation 0.000000 1.000000 0.000000 -1.570796
+        children [
+          Shape { appearance USE SENSOR_RING geometry Cylinder { radius 0.008400 height 0.004000 subdivision 32 } }
+          Transform { translation 0 0 0.002450 children [ Shape { appearance USE SENSOR_FACE geometry Cylinder { radius 0.006300 height 0.001000 subdivision 32 } } ] }
+          Transform { translation 0 0 0.003100 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+          Transform { translation 0 0 0.003150 rotation 0 0 1 1.570796 children [ Shape { appearance USE BLACK geometry Box { size 0.000650 0.010500 0.001000 } } ] }
+        ]
+      }
+      Transform {
+        translation 0.158000 0.000000 0.060000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.014000 0.044000 0.024000 } }
+        ]
+      }
+      Transform {
+        translation 0.166000 0.000000 0.060000
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.002500 0.038000 0.018000 } }
+        ]
+      }
+      Transform {
+        translation 0.168000 -0.011000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE LENS geometry Cylinder { radius 0.005000 height 0.002000 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.168000 0.011000 0.060000
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          Shape { appearance USE LENS geometry Cylinder { radius 0.005000 height 0.002000 subdivision 24 } }
+        ]
+      }
+      Transform {
+        translation 0.169000 0.000000 0.060000
+        children [
+          DistanceSensor { name "us_front" type "sonar" aperture 0.70 lookupTable [ 0.100 0.100 0, 0.250 0.250 0, 1.000 1.000 0, 3.000 3.000 0 ] }
+        ]
+      }
+      Transform {
+        translation -0.169000 0.000000 0.060000
+        rotation 0.000000 0.000000 1.000000 3.141593
+        children [
+          DistanceSensor { name "us_rear" type "sonar" aperture 0.70 lookupTable [ 0.100 0.100 0, 0.250 0.250 0, 1.000 1.000 0, 3.000 3.000 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.169000 0.000000 0.060000
+        children [
+          DistanceSensor { name "psd_front" type "infra-red" aperture 0.18 redColorSensitivity 0.0 lookupTable [ 0.100 2.300 0, 0.150 1.750 0, 0.200 1.400 0, 0.300 0.950 0, 0.400 0.700 0, 0.600 0.500 0, 0.800 0.400 0 ] }
+        ]
+      }
+
+      # Rear optical hardware: red LEDs and two ultrasonic modules; no rear PSD.
+      Transform {
+        translation -0.166000 -0.086000 0.060000
+        children [
+          Shape { appearance USE LED_REAR geometry Sphere { radius 0.010000 subdivision 3 } }
+        ]
+      }
+      Transform {
+        translation -0.166000 0.086000 0.060000
+        children [
+          Shape { appearance USE LED_REAR geometry Sphere { radius 0.010000 subdivision 3 } }
+        ]
+      }
+
+      # Eight original line-following infrared sensors. Rotation +90 deg about Y maps local +X to global -Z.
+      Transform {
+        translation 0.125000 -0.052000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.052000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_0" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.037000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.037000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_1" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.022000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.022000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_2" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.007000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 -0.007000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_3" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.007000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.007000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_4" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.022000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.022000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_5" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.037000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.037000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_6" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.052000 0.032000
+        children [
+          Shape { appearance USE PSD_BODY geometry Box { size 0.011000 0.007000 0.002800 } }
+        ]
+      }
+      Transform {
+        translation 0.125000 0.052000 0.030200
+        rotation 0.000000 1.000000 0.000000 1.570796
+        children [
+          DistanceSensor { name "ir_7" type "infra-red" aperture 0.523599 redColorSensitivity 0.0 lookupTable [ 0.002 1000 0, 0.010 450 0, 0.030 0 0 ] }
+        ]
+      }
+
+      # Passive U-shaped fruit gripper. It has two rails and one rear stop only: no bottom plate.
+      Transform {
+        translation 0.166000 -0.084000 0.028000
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.028000 0.022000 0.004000 } }
+        ]
+      }
+      Transform {
+        translation 0.166000 0.084000 0.028000
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.028000 0.022000 0.004000 } }
+        ]
+      }
+      Transform {
+        translation 0.178000 0.000000 0.017500
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.010000 0.226000 0.025000 } }
+        ]
+      }
+      Transform {
+        translation 0.242000 -0.113000 0.017500
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.138000 0.008000 0.025000 } }
+        ]
+      }
+      Transform {
+        translation 0.315000 -0.113000 0.014000
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.010000 0.014000 0.018000 } }
+        ]
+      }
+      Transform {
+        translation 0.242000 0.113000 0.017500
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.138000 0.008000 0.025000 } }
+        ]
+      }
+      Transform {
+        translation 0.315000 0.113000 0.014000
+        children [
+          Shape { appearance USE GRIPPER geometry Box { size 0.010000 0.014000 0.018000 } }
+        ]
+      }
+
+      # Logitech webcam mounted in the blank front strip above the Wireless Network bay.
+      # The body is horizontal across Y, its black lens face points toward robot FRONT (+X), and it touches its base.
+      Transform {
+        translation 0.132000 0.000000 0.114900
+        children [
+          Shape { appearance USE BLACK geometry Box { size 0.024000 0.074000 0.003800 } }
+          Transform {
+            translation -0.004000 0.000000 0.006000
+            children [
+              Shape { appearance USE CAMERA_GRAY geometry Box { size 0.012000 0.032000 0.010000 } }
+            ]
+          }
+          Transform {
+            translation -0.005000 0.000000 0.019000
+            children [
+              Shape { appearance USE CAMERA_GRAY geometry Box { size 0.024000 0.070000 0.024000 } }
+              Transform {
+                translation 0.013000 0.000000 0.000000
+                children [
+                  Shape { appearance USE BLACK geometry Box { size 0.002200 0.052000 0.018000 } }
+                  Transform {
+                    translation 0.002000 0.000000 0.000000
+                    rotation 0.000000 1.000000 0.000000 1.570796
+                    children [
+                      Shape { appearance USE LENS geometry Cylinder { radius 0.008000 height 0.002600 subdivision 32 } }
+                      Transform { translation 0 0 0.001650 children [ Shape { appearance USE BLACK geometry Cylinder { radius 0.005000 height 0.000900 subdivision 32 } } ] }
+                    ]
+                  }
+                  Transform {
+                    translation 0.002050 -0.019000 -0.004000
+                    children [
+                      Shape { appearance USE CAMERA_WHITE geometry Box { size 0.000700 0.004000 0.002000 } }
+                    ]
+                  }
+                ]
+              }
+              Transform {
+                translation 0.016200 0.000000 0.000000
+                children [
+                  Camera { name "cam" width 640 height 480 fieldOfView 1.100000 near 0.020000 }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+      Transform {
+        translation 0.155000 0.000000 0.130000
+        children [
+          Lidar {
+            name "lidar"
+            horizontalResolution 360
+            numberOfLayers 1
+            fieldOfView 3.14159
+            minRange 0.05
+            maxRange 10.0
+          }
+        ]
+      }
+      Accelerometer { name "accel_xy" lookupTable [ -19.613300 -19.613300 0, 19.613300 19.613300 0 ] xAxis TRUE yAxis TRUE zAxis FALSE resolution 0.019613 }
+
+      # Front-left wheel: axle is +Y. Tire, hubs, and collision cylinder are all rotated from local Z to local Y.
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor 0.095000 0.153000 0.065000
+          axis 0 1 0
+        }
+        device [
+          RotationalMotor { name "wheel_fl_motor" maxVelocity 10.681416 maxTorque 0.196133 }
+          PositionSensor { name "wheel_fl_sensor" }
+        ]
+        endPoint Solid {
+          name "wheel_fl"
+          contactMaterial "wheel"
+          translation 0.095000 0.153000 0.065000
+          children [
+            Transform {
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE TIRE geometry Cylinder { radius 0.065000 height 0.058000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 -0.021000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 -0.021000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 -0.021000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 -0.021000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 0.007000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 0.007000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 0.007000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 0.007000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+          ]
+          boundingObject Transform {
+            rotation 1 0 0 1.570796
+            children [
+              Cylinder { radius 0.065000 height 0.058000 subdivision 32 }
+            ]
+          }
+          physics Physics { density -1 mass 0.220000 }
+        }
+      }
+
+      # Front-right wheel: axle is +Y. Tire, hubs, and collision cylinder are all rotated from local Z to local Y.
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor 0.095000 -0.153000 0.065000
+          axis 0 1 0
+        }
+        device [
+          RotationalMotor { name "wheel_fr_motor" maxVelocity 10.681416 maxTorque 0.196133 }
+          PositionSensor { name "wheel_fr_sensor" }
+        ]
+        endPoint Solid {
+          name "wheel_fr"
+          contactMaterial "wheel"
+          translation 0.095000 -0.153000 0.065000
+          children [
+            Transform {
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE TIRE geometry Cylinder { radius 0.065000 height 0.058000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 -0.021000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 -0.021000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 -0.021000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 -0.021000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 0.007000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 0.007000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 0.007000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 0.007000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+          ]
+          boundingObject Transform {
+            rotation 1 0 0 1.570796
+            children [
+              Cylinder { radius 0.065000 height 0.058000 subdivision 32 }
+            ]
+          }
+          physics Physics { density -1 mass 0.220000 }
+        }
+      }
+
+      # Back-left wheel: axle is +Y. Tire, hubs, and collision cylinder are all rotated from local Z to local Y.
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor -0.095000 0.153000 0.065000
+          axis 0 1 0
+        }
+        device [
+          RotationalMotor { name "wheel_bl_motor" maxVelocity 10.681416 maxTorque 0.196133 }
+          PositionSensor { name "wheel_bl_sensor" }
+        ]
+        endPoint Solid {
+          name "wheel_bl"
+          contactMaterial "wheel"
+          translation -0.095000 0.153000 0.065000
+          children [
+            Transform {
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE TIRE geometry Cylinder { radius 0.065000 height 0.058000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 -0.021000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 -0.021000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 -0.021000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 -0.021000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 0.007000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 0.007000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 0.007000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 0.007000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+          ]
+          boundingObject Transform {
+            rotation 1 0 0 1.570796
+            children [
+              Cylinder { radius 0.065000 height 0.058000 subdivision 32 }
+            ]
+          }
+          physics Physics { density -1 mass 0.220000 }
+        }
+      }
+
+      # Back-right wheel: axle is +Y. Tire, hubs, and collision cylinder are all rotated from local Z to local Y.
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor -0.095000 -0.153000 0.065000
+          axis 0 1 0
+        }
+        device [
+          RotationalMotor { name "wheel_br_motor" maxVelocity 10.681416 maxTorque 0.196133 }
+          PositionSensor { name "wheel_br_sensor" }
+        ]
+        endPoint Solid {
+          name "wheel_br"
+          contactMaterial "wheel"
+          translation -0.095000 -0.153000 0.065000
+          children [
+            Transform {
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE TIRE geometry Cylinder { radius 0.065000 height 0.058000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.031000 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB geometry Cylinder { radius 0.050000 height 0.004000 subdivision 64 } }
+              ]
+            }
+            Transform {
+              translation 0 -0.033600 0
+              rotation 1 0 0 1.570796
+              children [
+                Shape { appearance USE HUB_BOLT geometry Cylinder { radius 0.005500 height 0.003000 subdivision 24 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 -0.021000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 -0.021000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 -0.021000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 -0.021000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 -0.021000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 -0.021000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 -0.021000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 -0.021000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 -0.021000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 -0.021000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 -0.021000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 -0.007000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 -0.007000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 -0.007000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 -0.007000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 -0.007000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 -0.007000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 -0.007000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 -0.007000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.064000 0.007000 0.000000
+              rotation 0 1 0 -0.000000
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 0.012486
+              rotation 0 1 0 -0.196350
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 0.024492
+              rotation 0 1 0 -0.392699
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 0.035556
+              rotation 0 1 0 -0.589049
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 0.045255
+              rotation 0 1 0 -0.785398
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 0.053214
+              rotation 0 1 0 -0.981748
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.178097
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.374447
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.000000 0.007000 0.064000
+              rotation 0 1 0 -1.570796
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 0.062770
+              rotation 0 1 0 -1.767146
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 0.059128
+              rotation 0 1 0 -1.963495
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 0.053214
+              rotation 0 1 0 -2.159845
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 0.045255
+              rotation 0 1 0 -2.356194
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 0.035556
+              rotation 0 1 0 -2.552544
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 0.024492
+              rotation 0 1 0 -2.748894
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 0.012486
+              rotation 0 1 0 -2.945243
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.064000 0.007000 0.000000
+              rotation 0 1 0 -3.141593
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.062770 0.007000 -0.012486
+              rotation 0 1 0 -3.337942
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.059128 0.007000 -0.024492
+              rotation 0 1 0 -3.534292
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.053214 0.007000 -0.035556
+              rotation 0 1 0 -3.730641
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.045255 0.007000 -0.045255
+              rotation 0 1 0 -3.926991
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.035556 0.007000 -0.053214
+              rotation 0 1 0 -4.123340
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.024492 0.007000 -0.059128
+              rotation 0 1 0 -4.319690
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.516039
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.000000 0.007000 -0.064000
+              rotation 0 1 0 -4.712389
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.012486 0.007000 -0.062770
+              rotation 0 1 0 -4.908739
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.024492 0.007000 -0.059128
+              rotation 0 1 0 -5.105088
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.035556 0.007000 -0.053214
+              rotation 0 1 0 -5.301438
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.045255 0.007000 -0.045255
+              rotation 0 1 0 -5.497787
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.053214 0.007000 -0.035556
+              rotation 0 1 0 -5.694137
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.059128 0.007000 -0.024492
+              rotation 0 1 0 -5.890486
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.062770 0.007000 -0.012486
+              rotation 0 1 0 -6.086836
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 0.006273
+              rotation 0 1 0 -0.098175
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 0.018578
+              rotation 0 1 0 -0.294524
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 0.030169
+              rotation 0 1 0 -0.490874
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 0.040601
+              rotation 0 1 0 -0.687223
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 0.049473
+              rotation 0 1 0 -0.883573
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 0.056443
+              rotation 0 1 0 -1.079922
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.276272
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.472622
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 0.063692
+              rotation 0 1 0 -1.668971
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 0.061244
+              rotation 0 1 0 -1.865321
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 0.056443
+              rotation 0 1 0 -2.061670
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 0.049473
+              rotation 0 1 0 -2.258020
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 0.040601
+              rotation 0 1 0 -2.454369
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 0.030169
+              rotation 0 1 0 -2.650719
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 0.018578
+              rotation 0 1 0 -2.847068
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 0.006273
+              rotation 0 1 0 -3.043418
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.063692 0.021000 -0.006273
+              rotation 0 1 0 -3.239767
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.061244 0.021000 -0.018578
+              rotation 0 1 0 -3.436117
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.056443 0.021000 -0.030169
+              rotation 0 1 0 -3.632467
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.049473 0.021000 -0.040601
+              rotation 0 1 0 -3.828816
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.040601 0.021000 -0.049473
+              rotation 0 1 0 -4.025166
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.030169 0.021000 -0.056443
+              rotation 0 1 0 -4.221515
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.018578 0.021000 -0.061244
+              rotation 0 1 0 -4.417865
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation -0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.614214
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.006273 0.021000 -0.063692
+              rotation 0 1 0 -4.810564
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.018578 0.021000 -0.061244
+              rotation 0 1 0 -5.006913
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.030169 0.021000 -0.056443
+              rotation 0 1 0 -5.203263
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.040601 0.021000 -0.049473
+              rotation 0 1 0 -5.399612
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.049473 0.021000 -0.040601
+              rotation 0 1 0 -5.595962
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.056443 0.021000 -0.030169
+              rotation 0 1 0 -5.792311
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.061244 0.021000 -0.018578
+              rotation 0 1 0 -5.988661
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+            Transform {
+              translation 0.063692 0.021000 -0.006273
+              rotation 0 1 0 -6.185011
+              children [
+                Shape { appearance USE TREAD geometry Box { size 0.004000 0.010000 0.009000 } }
+              ]
+            }
+          ]
+          boundingObject Transform {
+            rotation 1 0 0 1.570796
+            children [
+              Cylinder { radius 0.065000 height 0.058000 subdivision 32 }
+            ]
+          }
+          physics Physics { density -1 mass 0.220000 }
+        }
+      }
+
+    ]
+    boundingObject Group {
+      children [
+        Transform { translation 0 0 0.067500 children [ Box { size 0.310000 0.205000 0.075000 } ] }
+        Transform { translation 0.160000 0 0.057000 children [ Box { size 0.010000 0.205000 0.050000 } ] }
+        Transform { translation -0.160000 0 0.057000 children [ Box { size 0.010000 0.205000 0.050000 } ] }
+        # Passive U-gripper collision: rear stop + two rails. There is intentionally no bottom collision object.
+        Transform { translation 0.178000 0 0.017500 children [ Box { size 0.010000 0.226000 0.025000 } ] }
+        Transform { translation 0.242000 -0.113000 0.017500 children [ Box { size 0.138000 0.008000 0.025000 } ] }
+        Transform { translation 0.242000 0.113000 0.017500 children [ Box { size 0.138000 0.008000 0.025000 } ] }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 3.200000
+      centerOfMass [ 0 0 0.065000 ]
+    }
+  }
+}

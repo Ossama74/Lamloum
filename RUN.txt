@@ -1,0 +1,3 @@
+Open worlds/LamloumOrchard_final.wbt from the extracted folder as a Webots project.
+Set the controller interpreter to the Python environment that contains Webots controller, ultralytics, torch, numpy, and opencv-python.
+Run the world. Every robot uses controllers/lamloum_final/lamloum_final.py.

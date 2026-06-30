@@ -1,0 +1,2430 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/PileFlagOrangeV2.proto"
+EXTERNPROTO "../protos/PileFlagAppleV2.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "../protos/Apple.proto"
+EXTERNPROTO "../protos/Orange.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/trees/protos/SimpleTree.proto"
+EXTERNPROTO "../protos/Lamloum.proto"
+
+WorldInfo {
+  info [
+    ""
+  ]
+  contactProperties [
+    ContactProperties {
+      material1 "Lamloum"
+      material2 "Fruit"
+      coulombFriction [
+        3.5
+      ]
+      rollingFriction 0.01 0.01 0.01
+      bounce 0
+      bounceVelocity 0.1
+    }
+  ]
+}
+DEF ARENA_FENCE Group {
+  children [
+    Solid {
+      translation 20 0 0.4
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0.5
+          }
+          geometry Box {
+            size 0.2 40.4 0.8
+          }
+        }
+      ]
+      boundingObject Box {
+        size 0.2 40.4 0.8
+      }
+    }
+    Solid {
+      translation -20 0 0.4
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0.5
+          }
+          geometry Box {
+            size 0.2 40.4 0.8
+          }
+        }
+      ]
+      boundingObject Box {
+        size 0.2 40.4 0.8
+      }
+    }
+    Solid {
+      translation 0.1 20 0.4
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0.5
+          }
+          geometry Box {
+            size 40.4 0.2 0.8
+          }
+        }
+      ]
+      boundingObject Box {
+        size 40.4 0.2 0.8
+      }
+    }
+    Solid {
+      translation 0 -20 0.4
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0.5
+          }
+          geometry Box {
+            size 40.4 0.2 0.8
+          }
+        }
+      ]
+      boundingObject Box {
+        size 40.4 0.2 0.8
+      }
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.15877310504049552 0.048186086403089 0.9861385309341449 2.5935696557244956
+  position 54.035254934172336 -30.155786877252773 28.467022274005682
+  follow "Lamloum_01"
+}
+TexturedBackground {
+  texture "noon_park_empty"
+}
+TexturedBackgroundLight {
+  texture "noon_park_empty"
+}
+Floor {
+  size 40 40
+  appearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "textures/Floor/Grass001_4K-JPG_Color.jpg"
+      ]
+      filtering 1
+    }
+    roughness 0.8
+    roughnessMap ImageTexture {
+      url [
+        "textures/Floor/Grass001_4K-JPG_Roughness.jpg"
+      ]
+    }
+    metalness 0
+    IBLStrength 1.5
+    normalMap ImageTexture {
+      url [
+        "textures/Floor/Grass001_4K-JPG_NormalGL.jpg"
+      ]
+    }
+    normalMapFactor 20
+    occlusionMap ImageTexture {
+      url [
+        "textures/Floor/Grass001_4K-JPG_AmbientOcclusion.jpg"
+      ]
+    }
+  }
+}
+DEF Garden_Manager Robot {
+  controller "<none>"
+}
+DEF TREES_GROUP Group {
+  children [
+    SimpleTree {
+      translation -15.206280956882786 -15.073031603445125 0
+      name "tree_0_0"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -15.2040227969917 -9.071144752829088 0
+      name "tree_0_1"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -15.07372011658313 -2.732109611589284 0
+      name "tree_0_2"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -14.821850431451185 3.105227420082594 0
+      name "tree_0_3"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -14.859690339880796 9.258273717122288 0
+      name "tree_0_4"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -14.736135316120873 15.138226177686759 0
+      name "tree_0_5"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -9.149779631250299 -14.943078407435117 0
+      name "tree_1_0"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -9.282891497662728 -9.147606401603749 0
+      name "tree_1_1"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -9.123512903603876 -2.9716381472466984 0
+      name "tree_1_2"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -9.121610904925 3.099811694070778 0
+      name "tree_1_3"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -8.852117204013851 9.067524482865705 0
+      name "tree_1_4"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -8.769264957578022 14.802518214615594 0
+      name "tree_1_5"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -3.0544965987526997 -15.273208012110024 0
+      name "tree_2_0"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -3.1101183362323623 -8.903038182283133 0
+      name "tree_2_1"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -2.9868414621075825 9.082562746078397 0
+      name "tree_2_4"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation -3.032916470888714 15.270623730974872 0
+      name "tree_2_5"
+      type "hackberry tree"
+    }
+    SimpleTree {
+      translation 3.2545176757519365 -14.813397677358392 0
+      name "tree_3_0"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 2.7874786076871056 -8.738798979913174 0
+      name "tree_3_1"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 3.1710871394088187 9.022180125234598 0
+      name "tree_3_4"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 2.8521870034278654 15.15062999958781 0
+      name "tree_3_5"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 8.992167478493522 -15.078201835366832 0
+      name "tree_4_0"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 8.758638141978988 -8.717784996468694 0
+      name "tree_4_1"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 9.224129592485715 -2.832209761353973 0
+      name "tree_4_2"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 8.871382027143216 3.2660257430156356 0
+      name "tree_4_3"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 8.742570454197832 9.191119570111205 0
+      name "tree_4_4"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 8.742190801529661 14.746992629304295 0
+      name "tree_4_5"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 14.996480853928903 -14.898516808294056 0
+      name "tree_5_0"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 15.053660281028005 -9.14082924664253 0
+      name "tree_5_1"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 14.850832946937835 -2.8603682442854788 0
+      name "tree_5_2"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 14.762677837318318 2.8431771726430117 0
+      name "tree_5_3"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 15.211692084908556 8.985311008290836 0
+      name "tree_5_4"
+      type "oak tree"
+    }
+    SimpleTree {
+      translation 14.858259605955173 14.988452222019623 0
+      name "tree_5_5"
+      type "oak tree"
+    }
+  ]
+}
+DEF FRUITS_GROUP Group {
+  children [
+    Apple {
+      translation -14.321200815284307 -16.009915488707367 0.03976456000000003
+      name "Apple_0_0_0"
+    }
+    Apple {
+      translation -16.656010047918038 -14.650135023240129 0.03976456000000003
+      name "Apple_0_0_1"
+    }
+    Apple {
+      translation -15.95535460292065 -19.121569054625414 0.03976456000000003
+      rotation -0.3475020685736708 0.9072750142673076 0.23684248103597588 -2.783462548751887
+      name "Apple_0_0_2"
+    }
+    Apple {
+      translation -15.483986738672781 -13.392613073836857 0.03976456000000003
+      name "Apple_0_0_3"
+    }
+    Apple {
+      translation -13.581494771937058 -16.271709272446426 0.03976456000000003
+      name "Apple_0_0_4"
+    }
+    Apple {
+      translation -14.53320281547357 -13.66892311287064 0.03976456000000003
+      name "Apple_0_0_5"
+    }
+    Apple {
+      translation -14.08413363570132 -14.706072205088168 0.03976456000000003
+      name "Apple_0_0_6"
+    }
+    Apple {
+      translation -15.376356091423151 -13.802776432223778 0.03976456000000003
+      name "Apple_0_0_7"
+    }
+    Apple {
+      translation -14.475705274756027 -15.56308839312107 0.03976456000000003
+      name "Apple_0_0_8"
+    }
+    Apple {
+      translation -14.046810640294211 -15.89399651383804 0.03976456000000003
+      name "Apple_0_0_9"
+    }
+    Apple {
+      translation -13.591514158210765 -16.037470157790672 0.03976456000000003
+      name "Apple_0_0_10"
+    }
+    Apple {
+      translation -16.000150367985285 -15.335508996272571 0.03976456000000003
+      name "Apple_0_0_11"
+    }
+    Apple {
+      translation -16.492567496719584 -16.436525174283545 0.03976456000000003
+      name "Apple_0_0_12"
+    }
+    Apple {
+      translation -14.813983494668244 -16.138491006291613 0.03976456000000003
+      name "Apple_0_0_13"
+    }
+    Apple {
+      translation -14.254752433418899 -15.132595461954207 0.03976456000000003
+      name "Apple_0_0_14"
+    }
+    Apple {
+      translation -14.925062599835792 -10.231375473307395 0.03976456000000003
+      name "Apple_0_1_0"
+    }
+    Apple {
+      translation -16.581471995209363 -9.12167906167926 0.03976456000000003
+      name "Apple_0_1_1"
+    }
+    Apple {
+      translation -16.426480756675865 -10.175166610481183 0.03976456000000003
+      name "Apple_0_1_2"
+    }
+    Apple {
+      translation -13.85781216647484 -9.597998900952177 0.03976456000000003
+      name "Apple_0_1_3"
+    }
+    Apple {
+      translation -16.423303218323685 -9.174547012453473 0.03976456000000003
+      name "Apple_0_1_4"
+    }
+    Apple {
+      translation -15.823423002231399 -9.737346743939252 0.03976456000000003
+      name "Apple_0_1_5"
+    }
+    Apple {
+      translation -13.601015122835916 -9.129554016576927 0.03976456000000003
+      name "Apple_0_1_6"
+    }
+    Apple {
+      translation -13.311688637593852 -9.218362241949901 0.03976456000000003
+      name "Apple_0_1_7"
+    }
+    Apple {
+      translation -14.846355398723338 -7.381965081848312 0.03976456000000003
+      name "Apple_0_1_8"
+    }
+    Apple {
+      translation -17.450907245117342 -8.73762417962985 0.03976456000000003
+      name "Apple_0_1_9"
+    }
+    Apple {
+      translation -14.269986935052579 -9.604617682662724 0.03976456000000003
+      name "Apple_0_1_10"
+    }
+    Apple {
+      translation -16.631764929186804 -9.685212363175175 0.03976456000000003
+      name "Apple_0_1_11"
+    }
+    Apple {
+      translation -16.593402620650025 -9.608884672036222 0.03976456000000003
+      name "Apple_0_1_12"
+    }
+    Apple {
+      translation -16.450047879268798 -10.682070646823831 0.03976456000000003
+      name "Apple_0_1_13"
+    }
+    Apple {
+      translation -15.145980679145586 -8.505952089735148 0.03976456000000003
+      rotation 0.2700687922376001 -0.9627713785350495 0.01158102469751078 2.065854571641326
+      name "Apple_0_1_14"
+    }
+    Apple {
+      translation -15.363357585989522 -3.932523754098199 0.03976456000000003
+      name "Apple_0_2_0"
+    }
+    Apple {
+      translation -13.693503242981397 -3.716401104906333 0.03976456000000003
+      name "Apple_0_2_1"
+    }
+    Apple {
+      translation -14.539960987031838 -2.0015698625905065 0.03976456000000003
+      name "Apple_0_2_2"
+    }
+    Apple {
+      translation -14.689385478454087 -1.9418652166574626 0.03976456000000003
+      name "Apple_0_2_3"
+    }
+    Apple {
+      translation -16.173654958673545 -4.787235915523292 0.03976456000000003
+      name "Apple_0_2_4"
+    }
+    Apple {
+      translation -16.3151660071615 -2.221852617278973 0.03976456000000003
+      name "Apple_0_2_5"
+    }
+    Apple {
+      translation -13.562528546690327 -2.9023732061286074 0.03976456000000003
+      name "Apple_0_2_6"
+    }
+    Apple {
+      translation -14.600514618628662 -1.0939389014840066 0.03976456000000003
+      name "Apple_0_2_7"
+    }
+    Apple {
+      translation -15.263196500075964 -3.6350266027215397 0.03976456000000003
+      name "Apple_0_2_8"
+    }
+    Apple {
+      translation -15.215119387708802 -3.811046944272042 0.03976456000000003
+      name "Apple_0_2_9"
+    }
+    Apple {
+      translation -14.134638316364315 -4.784814497777304 0.03976456000000003
+      name "Apple_0_2_10"
+    }
+    Apple {
+      translation -13.276532316165396 -1.1677991035413304 0.03976456000000003
+      name "Apple_0_2_11"
+    }
+    Apple {
+      translation -16.224912060658546 -1.8085684047805768 0.03976456000000003
+      name "Apple_0_2_12"
+    }
+    Apple {
+      translation -14.624924589750215 -4.218020209115443 0.03976456000000003
+      name "Apple_0_2_13"
+    }
+    Apple {
+      translation -17.122770371080666 -2.8502880546739204 0.03976456000000003
+      name "Apple_0_2_14"
+    }
+    Apple {
+      translation -12.990141033669133 2.1771734535342966 0.03976456000000003
+      name "Apple_0_3_0"
+    }
+    Apple {
+      translation -14.902981233117526 5.217989380573663 0.03976456000000003
+      name "Apple_0_3_1"
+    }
+    Apple {
+      translation -16.148438659382244 3.136926554811845 0.03976456000000003
+      name "Apple_0_3_2"
+    }
+    Apple {
+      translation -13.797908235770961 4.107062058094026 0.03976456000000003
+      name "Apple_0_3_3"
+    }
+    Apple {
+      translation -14.043058222731258 3.68350905086507 0.03976456000000003
+      name "Apple_0_3_4"
+    }
+    Apple {
+      translation -15.033939761866582 1.2396894787515311 0.03976456000000003
+      name "Apple_0_3_5"
+    }
+    Apple {
+      translation -14.087591572135397 1.5911422673965452 0.03976456000000003
+      name "Apple_0_3_6"
+    }
+    Apple {
+      translation -15.82598138505563 3.170421432395197 0.03976456000000003
+      name "Apple_0_3_7"
+    }
+    Apple {
+      translation -15.136733463965975 1.4976052866658047 0.03976456000000003
+      name "Apple_0_3_8"
+    }
+    Apple {
+      translation -16.041507014733973 2.543891663670685 0.03976456000000003
+      name "Apple_0_3_9"
+    }
+    Apple {
+      translation -13.078606715109927 2.3574493204859626 0.03976456000000003
+      name "Apple_0_3_10"
+    }
+    Apple {
+      translation -14.353587873340043 1.370418355800386 0.03976456000000003
+      name "Apple_0_3_11"
+    }
+    Apple {
+      translation -14.41276260378943 4.247518407247411 0.03976456000000003
+      name "Apple_0_3_12"
+    }
+    Apple {
+      translation -16.45172552786191 2.1733548783954175 0.03976456000000003
+      name "Apple_0_3_13"
+    }
+    Apple {
+      translation -15.433098057334021 1.6547246164235359 0.03976456000000003
+      name "Apple_0_3_14"
+    }
+    Apple {
+      translation -14.616836556358974 7.837386151803501 0.03976456000000003
+      name "Apple_0_4_0"
+    }
+    Apple {
+      translation -16.34937844596569 11.03606004777416 0.03976456000000003
+      name "Apple_0_4_1"
+    }
+    Apple {
+      translation -16.049667247107777 8.19580407452054 0.03976456000000003
+      name "Apple_0_4_2"
+    }
+    Apple {
+      translation -15.881819370367669 9.907206635710715 0.03976456000000003
+      name "Apple_0_4_3"
+    }
+    Apple {
+      translation -13.229272009615789 10.84419311187365 0.03976456000000003
+      name "Apple_0_4_4"
+    }
+    Apple {
+      translation -13.074404100283472 8.482661691560995 0.03976456000000003
+      name "Apple_0_4_5"
+    }
+    Apple {
+      translation -16.238691022407686 8.615864230970804 0.03976456000000003
+      name "Apple_0_4_6"
+    }
+    Apple {
+      translation -14.601582131916125 7.933353374881548 0.03976456000000003
+      name "Apple_0_4_7"
+    }
+    Apple {
+      translation -15.439718131181424 9.984074663554466 0.03976456000000003
+      name "Apple_0_4_8"
+    }
+    Apple {
+      translation -13.96792689148881 8.757899292510084 0.03976456000000003
+      name "Apple_0_4_9"
+    }
+    Apple {
+      translation -15.796475026905863 8.301735479650873 0.03976456000000003
+      name "Apple_0_4_10"
+    }
+    Apple {
+      translation -14.255574804900387 7.789758782400805 0.03976456000000003
+      name "Apple_0_4_11"
+    }
+    Apple {
+      translation -15.78851597512798 9.46085586239117 0.03976456000000003
+      name "Apple_0_4_12"
+    }
+    Apple {
+      translation -16.204177614089748 8.976094172582611 0.03976456000000003
+      name "Apple_0_4_13"
+    }
+    Apple {
+      translation -15.838782607453878 7.937970699124647 0.03976456000000003
+      name "Apple_0_4_14"
+    }
+    Apple {
+      translation -16.182604421919073 15.081370569663532 0.03976456000000003
+      name "Apple_0_5_0"
+    }
+    Apple {
+      translation -14.682754635488276 16.70321888824381 0.03976456000000003
+      rotation 0.5604404370748419 0.8086750283070199 -0.17874902820435348 0.8136357625771928
+      name "Apple_0_5_1"
+    }
+    Apple {
+      translation -14.54842030447422 13.681430908087401 0.03976456000000003
+      name "Apple_0_5_2"
+    }
+    Apple {
+      translation -15.676937733161326 16.01742931074902 0.03976456000000003
+      name "Apple_0_5_3"
+    }
+    Apple {
+      translation -16.199680015410923 16.819891154994316 0.03976456000000003
+      name "Apple_0_5_4"
+    }
+    Apple {
+      translation -16.484088418993686 16.285993323448714 0.03976456000000003
+      name "Apple_0_5_5"
+    }
+    Apple {
+      translation -15.756002046874658 15.147687166014677 0.03976456000000003
+      name "Apple_0_5_6"
+    }
+    Apple {
+      translation -14.833982896960919 14.275356745091678 0.03976456000000003
+      name "Apple_0_5_7"
+    }
+    Apple {
+      translation -13.727342737902152 14.677009269723428 0.03976456000000003
+      name "Apple_0_5_8"
+    }
+    Apple {
+      translation -14.96365004195567 16.812617878734315 0.03976456000000003
+      name "Apple_0_5_9"
+    }
+    Apple {
+      translation -14.856734138626974 16.69362534676748 0.03976456000000003
+      name "Apple_0_5_10"
+    }
+    Apple {
+      translation -13.174470315493418 15.354110839017187 0.03976456000000003
+      name "Apple_0_5_11"
+    }
+    Apple {
+      translation -16.989327855550357 15.326202607790952 0.03976456000000003
+      name "Apple_0_5_12"
+    }
+    Apple {
+      translation -13.001540984164674 15.356005658668309 0.03976456000000003
+      name "Apple_0_5_13"
+    }
+    Apple {
+      translation -13.841948565384968 15.311350398173634 0.03976456000000003
+      name "Apple_0_5_14"
+    }
+    Apple {
+      translation -9.766120429676217 -13.050492276092918 0.03976456000000003
+      name "Apple_1_0_0"
+    }
+    Apple {
+      translation -8.242339918029796 -15.776818843183834 0.03976456000000003
+      name "Apple_1_0_1"
+    }
+    Apple {
+      translation -8.91767225964942 -16.259981111371577 0.03976456000000003
+      name "Apple_1_0_2"
+    }
+    Apple {
+      translation -10.266908528361189 -15.199456850022216 0.03976456000000003
+      name "Apple_1_0_3"
+    }
+    Apple {
+      translation -8.593965960297796 -14.219864188490613 0.03976456000000003
+      name "Apple_1_0_4"
+    }
+    Apple {
+      translation -10.925950073824394 -14.662726363980859 0.03976456000000003
+      name "Apple_1_0_5"
+    }
+    Apple {
+      translation -10.235129619057263 -15.530383218632572 0.03976456000000003
+      name "Apple_1_0_6"
+    }
+    Apple {
+      translation -8.18407599028201 -14.68540746320944 0.03976456000000003
+      name "Apple_1_0_7"
+    }
+    Apple {
+      translation -8.130816403634913 -16.467714550605695 0.03976456000000003
+      rotation 0.10345420425221569 0.9946324771141327 -0.0018609385656429207 2.0045286434929723
+      name "Apple_1_0_8"
+    }
+    Apple {
+      translation -11.111682610565824 -15.18208308654099 0.03976456000000003
+      name "Apple_1_0_9"
+    }
+    Apple {
+      translation -9.811714757270694 -14.421159757779627 0.03976456000000003
+      name "Apple_1_0_10"
+    }
+    Apple {
+      translation -10.181058118674892 -15.376325865836137 0.03976456000000003
+      name "Apple_1_0_11"
+    }
+    Apple {
+      translation -8.66337798728743 -15.977567184605887 0.03976456000000003
+      name "Apple_1_0_12"
+    }
+    Apple {
+      translation -7.721916687924121 -14.247379549805292 0.03976456000000003
+      name "Apple_1_0_13"
+    }
+    Apple {
+      translation -8.536320608714638 -13.681802168295096 0.03976456000000003
+      name "Apple_1_0_14"
+    }
+    Apple {
+      translation -11.276762146475361 -9.291140519016768 0.03976456000000003
+      name "Apple_1_1_0"
+    }
+    Apple {
+      translation -7.620783642576576 -10.816987970341922 0.03976456000000003
+      name "Apple_1_1_1"
+    }
+    Apple {
+      translation -9.060172941562035 -7.3822467384717605 0.03976456000000003
+      name "Apple_1_1_2"
+    }
+    Apple {
+      translation -10.01967784395889 -7.7838818710381705 0.03976456000000003
+      name "Apple_1_1_3"
+    }
+    Apple {
+      translation -9.907432927518654 -8.440003236389506 0.03976456000000003
+      name "Apple_1_1_4"
+    }
+    Apple {
+      translation -9.953983307739975 -8.541684658397852 0.03976456000000003
+      name "Apple_1_1_5"
+    }
+    Apple {
+      translation -10.477242630467314 -10.772613273570139 0.03976456000000003
+      name "Apple_1_1_6"
+    }
+    Apple {
+      translation -7.1075520169056094 -10.071920679352157 0.03976456000000003
+      name "Apple_1_1_7"
+    }
+    Apple {
+      translation -11.052598336562237 -7.6588695555138 0.03976456000000003
+      name "Apple_1_1_8"
+    }
+    Apple {
+      translation -9.015005693395638 -8.13804077923731 0.03976456000000003
+      name "Apple_1_1_9"
+    }
+    Apple {
+      translation -10.000243456265144 -10.786977966337009 0.03976456000000003
+      name "Apple_1_1_10"
+    }
+    Apple {
+      translation -11.66011578155071 -8.986725582253012 0.03976456000000003
+      name "Apple_1_1_11"
+    }
+    Apple {
+      translation -10.850379882738306 -9.309406740180998 0.03976456000000003
+      name "Apple_1_1_12"
+    }
+    Apple {
+      translation -9.065282669736346 -10.536273757754984 0.03976456000000003
+      name "Apple_1_1_13"
+    }
+    Apple {
+      translation -9.998713605727309 -9.629263596546965 0.03976456000000003
+      name "Apple_1_1_14"
+    }
+    Apple {
+      translation -10.984533338747145 -1.2412118462914263 0.03976456000000003
+      rotation 0.7881962900555096 0.521756068420922 0.3263697495306103 2.283650498634894
+      name "Apple_1_2_0"
+    }
+    Apple {
+      translation -7.907980065041343 -3.0957904322189522 0.03976456000000003
+      name "Apple_1_2_1"
+    }
+    Apple {
+      translation -11.3671624057409 -2.888561493335985 0.03976456000000003
+      name "Apple_1_2_2"
+    }
+    Apple {
+      translation -8.77054461404535 -1.6318811855647304 0.03976456000000003
+      name "Apple_1_2_3"
+    }
+    Apple {
+      translation -11.012032328359076 -1.4696329731635929 0.03976456000000003
+      rotation 0.14137403485272074 -0.8272096732776029 0.5438175601297031 1.5956446132607531
+      name "Apple_1_2_4"
+    }
+    Apple {
+      translation -8.76815376945331 -4.712312496713686 0.03976456000000003
+      name "Apple_1_2_5"
+    }
+    Apple {
+      translation -11.81992039204273 -2.9529998288785357 0.03976456000000003
+      rotation 0.38707127331813784 0.9217462218361965 0.023658653862226407 0.4556622488245397
+      name "Apple_1_2_6"
+    }
+    Apple {
+      translation -10.19606053429795 -3.997221535721333 0.03976456000000003
+      name "Apple_1_2_7"
+    }
+    Apple {
+      translation -7.223653242808707 -4.315205055213564 0.03976456000000003
+      name "Apple_1_2_8"
+    }
+    Apple {
+      translation -9.147741031094743 -1.7368795681858298 0.03976456000000003
+      name "Apple_1_2_9"
+    }
+    Apple {
+      translation -7.917476326138856 -2.832432092988169 0.03976456000000003
+      name "Apple_1_2_10"
+    }
+    Apple {
+      translation -11.072488442629565 -3.0110542786492442 0.03976456000000003
+      rotation 0.9984884363882829 0.017443564194028024 -0.05212067216653151 -3.129954217144154
+      name "Apple_1_2_11"
+    }
+    Apple {
+      translation -8.402442248843535 -3.61551139700317 0.03976456000000003
+      name "Apple_1_2_12"
+    }
+    Apple {
+      translation -9.8125842605185 -2.168707202204477 0.03976456000000003
+      name "Apple_1_2_13"
+    }
+    Apple {
+      translation -10.333248490792458 -3.4540443151778697 0.03976456000000003
+      rotation -0.17694037958893263 -0.9536887494490539 0.2432485791227241 1.9302147836847006
+      name "Apple_1_2_14"
+    }
+    Apple {
+      translation -9.609070899550185 3.9685738002827833 0.03976456000000003
+      name "Apple_1_3_0"
+    }
+    Apple {
+      translation -8.131975033129201 3.003414869516717 0.03976456000000003
+      name "Apple_1_3_1"
+    }
+    Apple {
+      translation -8.069201056760614 3.068506608947288 0.03976456000000003
+      name "Apple_1_3_2"
+    }
+    Apple {
+      translation -10.958803478542151 3.7673811594841955 0.03976456000000003
+      name "Apple_1_3_3"
+    }
+    Apple {
+      translation -10.449269444181706 3.9463173635779736 0.03976456000000003
+      name "Apple_1_3_4"
+    }
+    Apple {
+      translation -9.23345039777012 2.232900717920306 0.03976456000000003
+      name "Apple_1_3_5"
+    }
+    Apple {
+      translation -8.32854369652605 5.155019764236114 0.03976456000000003
+      name "Apple_1_3_6"
+    }
+    Apple {
+      translation -7.0409136733179984 3.5860847367035866 0.03976456000000003
+      name "Apple_1_3_7"
+    }
+    Apple {
+      translation -9.953470893763752 3.6660158389889395 0.03976456000000003
+      name "Apple_1_3_8"
+    }
+    Apple {
+      translation -10.554978529446853 4.731783115573055 0.03976456000000003
+      name "Apple_1_3_9"
+    }
+    Apple {
+      translation -9.575378769788404 1.3742793038107541 0.03976456000000003
+      name "Apple_1_3_10"
+    }
+    Apple {
+      translation -10.048533868814612 1.9350981395003855 0.03976456000000003
+      name "Apple_1_3_11"
+    }
+    Apple {
+      translation -8.456489592404393 3.9333492199360256 0.03976456000000003
+      name "Apple_1_3_12"
+    }
+    Apple {
+      translation -7.923694773073937 1.2486244053828095 0.03976456000000003
+      name "Apple_1_3_13"
+    }
+    Apple {
+      translation -8.402796490488909 2.186821741097064 0.03976456000000003
+      name "Apple_1_3_14"
+    }
+    Apple {
+      translation -9.087346544871306 11.114355779809394 0.03976456000000003
+      name "Apple_1_4_0"
+    }
+    Apple {
+      translation -8.795219452601986 10.522075078298416 0.03976456000000003
+      name "Apple_1_4_1"
+    }
+    Apple {
+      translation -9.905774888404935 9.60775272801986 0.03976456000000003
+      name "Apple_1_4_2"
+    }
+    Apple {
+      translation -10.561674856687747 7.54744656875496 0.03976456000000003
+      name "Apple_1_4_3"
+    }
+    Apple {
+      translation -8.13231601779013 8.447722696713514 0.03976456000000003
+      name "Apple_1_4_4"
+    }
+    Apple {
+      translation -10.186238875175826 10.078896596369562 0.03976456000000003
+      name "Apple_1_4_5"
+    }
+    Apple {
+      translation -7.479939305254553 9.20778421746741 0.03976456000000003
+      name "Apple_1_4_6"
+    }
+    Apple {
+      translation -9.411876076083486 6.777529380560708 0.03976456000000003
+      name "Apple_1_4_7"
+    }
+    Apple {
+      translation -8.451065792888137 10.765643231030657 0.03976456000000003
+      name "Apple_1_4_8"
+    }
+    Apple {
+      translation -8.74453522821136 9.187705580942872 0.03976456000000003
+      rotation 0.9209685866775155 -0.36200847629078015 0.14410664608839996 1.0607337490886348
+      name "Apple_1_4_9"
+    }
+    Apple {
+      translation -7.601197546404136 7.425156591695858 0.03976456000000003
+      name "Apple_1_4_10"
+    }
+    Apple {
+      translation -8.871867848709208 9.95010007323 0.03976456000000003
+      name "Apple_1_4_11"
+    }
+    Apple {
+      translation -8.709652019511301 9.898205805392188 0.03976456000000003
+      name "Apple_1_4_12"
+    }
+    Apple {
+      translation -7.842193422054442 8.65976437683504 0.03976456000000003
+      rotation 0.16898294361557756 0.9702571050375804 -0.1733375749545034 1.8066525828258972
+      name "Apple_1_4_13"
+    }
+    Apple {
+      translation -8.744220326460308 7.913546463676869 0.03976456000000003
+      name "Apple_1_4_14"
+    }
+    Apple {
+      translation -10.269089634653257 13.99113754868534 0.03976456000000003
+      name "Apple_1_5_0"
+    }
+    Apple {
+      translation -6.894478394002562 13.555799012756873 0.03976456000000003
+      name "Apple_1_5_1"
+    }
+    Apple {
+      translation -7.976944799731373 12.945503154263665 0.03976456000000003
+      name "Apple_1_5_2"
+    }
+    Apple {
+      translation -10.25300044399402 13.740306324675213 0.03976456000000003
+      name "Apple_1_5_3"
+    }
+    Apple {
+      translation -6.931655132102346 15.27327330746056 0.03976456000000003
+      name "Apple_1_5_4"
+    }
+    Apple {
+      translation -9.716489748825566 14.862919048925837 0.03976456000000003
+      name "Apple_1_5_5"
+    }
+    Apple {
+      translation -7.903508407578738 15.150937586871555 0.03976456000000003
+      name "Apple_1_5_6"
+    }
+    Apple {
+      translation -7.781875165363919 14.253822216813713 0.03976456000000003
+      name "Apple_1_5_7"
+    }
+    Apple {
+      translation -8.159640760546859 14.229468009275655 0.03976456000000003
+      name "Apple_1_5_8"
+    }
+    Apple {
+      translation -8.112210187661063 16.084193147353908 0.03976456000000003
+      rotation -0.307175338723093 0.9471553530247321 -0.09241238291997511 -2.300927689495033
+      name "Apple_1_5_9"
+    }
+    Apple {
+      translation -8.489053649946936 13.005795952043437 0.03976456000000003
+      name "Apple_1_5_10"
+    }
+    Apple {
+      translation -7.519365296875342 15.683802191289578 0.03976456000000003
+      name "Apple_1_5_11"
+    }
+    Apple {
+      translation -8.800516662606759 12.95366789546622 0.03976456000000003
+      name "Apple_1_5_12"
+    }
+    Apple {
+      translation -8.577674920435216 15.585770382884798 0.03976456000000003
+      name "Apple_1_5_13"
+    }
+    Apple {
+      translation -9.101454123100822 17.140594103743915 0.03976456000000003
+      rotation -0.4784216277317329 0.8658970606412385 -0.14606514468340037 2.9410214049992125
+      name "Apple_1_5_14"
+    }
+    Apple {
+      translation -1.0954901404769588 -14.890308369096934 0.03976456000000003
+      name "Apple_2_0_0"
+    }
+    Apple {
+      translation -1.703840019041299 -13.292707527090258 0.03976456000000003
+      name "Apple_2_0_1"
+    }
+    Apple {
+      translation -4.681344194385867 -16.064194464015337 0.03976456000000003
+      name "Apple_2_0_2"
+    }
+    Apple {
+      translation -3.3640433096721543 -16.038600383884244 0.03976456000000003
+      name "Apple_2_0_3"
+    }
+    Apple {
+      translation -2.44404099310713 -16.74923161325389 0.03976456000000003
+      rotation -0.8191201770711131 -0.5589732791737013 -0.128806089470909 0.444570166083209
+      name "Apple_2_0_4"
+    }
+    Apple {
+      translation -2.5270227661221756 -14.324868369752972 0.03976456000000003
+      name "Apple_2_0_5"
+    }
+    Apple {
+      translation -1.3617532450515388 -14.56285809605413 0.03976456000000003
+      name "Apple_2_0_6"
+    }
+    Apple {
+      translation -1.575232619249952 -13.988726805639873 0.03976456000000003
+      name "Apple_2_0_7"
+    }
+    Apple {
+      translation -4.560199541569837 -14.904732401933703 0.03976456000000003
+      name "Apple_2_0_8"
+    }
+    Apple {
+      translation -2.0129206521155707 -15.893238396453778 0.03976456000000003
+      name "Apple_2_0_9"
+    }
+    Apple {
+      translation -3.1809843658387362 -16.24384744644296 0.03976456000000003
+      name "Apple_2_0_10"
+    }
+    Apple {
+      translation -1.221341802325988 -14.178210706422075 0.03976456000000003
+      name "Apple_2_0_11"
+    }
+    Apple {
+      translation -2.357960553054333 -16.439478302162495 0.03976456000000003
+      name "Apple_2_0_12"
+    }
+    Apple {
+      translation -1.511586306893343 -13.682975413005133 0.03976456000000003
+      name "Apple_2_0_13"
+    }
+    Apple {
+      translation -1.5922196357375915 -16.697906250315356 0.03976456000000003
+      rotation 0.12221747778038619 0.9925030988354231 0.0006978016072821717 0.7507822398376992
+      name "Apple_2_0_14"
+    }
+    Apple {
+      translation -4.450148386320299 -9.161492930935092 0.03976456000000003
+      name "Apple_2_1_0"
+    }
+    Apple {
+      translation -1.852997232882078 -10.191152145662922 0.03976456000000003
+      name "Apple_2_1_1"
+    }
+    Apple {
+      translation -2.8965459583552575 -11.014386076802218 0.03976456000000003
+      name "Apple_2_1_2"
+    }
+    Apple {
+      translation -1.5459530487104063 -8.789148343649785 0.03976456000000003
+      name "Apple_2_1_3"
+    }
+    Apple {
+      translation -4.707723826247428 -12.167329009777221 0.03976456000000003
+      rotation 0.26209266384050006 0.8948143215129649 -0.3614066484948537 0.36212431534625233
+      name "Apple_2_1_4"
+    }
+    Apple {
+      translation -3.556570307985515 -10.277261861146755 0.03976456000000003
+      rotation -0.6426858750521307 -0.7211123456430902 0.2587505574285732 0.9825590129993076
+      name "Apple_2_1_5"
+    }
+    Apple {
+      translation -3.0845572988750605 -7.0456975173638 0.03976456000000003
+      name "Apple_2_1_6"
+    }
+    Apple {
+      translation -2.4305461578546605 -9.854046370229158 0.03976456000000003
+      name "Apple_2_1_7"
+    }
+    Apple {
+      translation -3.298323484141426 -10.849966978514717 0.03976456000000003
+      rotation 0.28584579427792595 -0.12982553793690185 -0.9494406308943258 1.9298521413157417
+      name "Apple_2_1_8"
+    }
+    Apple {
+      translation -1.2082398406880077 -8.458270869426574 0.03976456000000003
+      name "Apple_2_1_9"
+    }
+    Apple {
+      translation -4.3589115964010245 -7.842855167966483 0.03976456000000003
+      name "Apple_2_1_10"
+    }
+    Apple {
+      translation -3.882953079539208 -7.094988963292207 0.03976456000000003
+      name "Apple_2_1_11"
+    }
+    Apple {
+      translation -1.1710111694946543 -7.896300977424889 0.03976456000000003
+      rotation -0.9475587816844194 -0.3032587387881245 -0.10082902658150907 1.5373865043719686
+      name "Apple_2_1_12"
+    }
+    Apple {
+      translation -2.0761444106348987 -9.09075065561792 0.03976456000000003
+      name "Apple_2_1_13"
+    }
+    Apple {
+      translation -2.4870367727751743 -10.052252938562185 0.03976456000000003
+      name "Apple_2_1_14"
+    }
+    Apple {
+      translation -4.376848642916739 10.846034415597504 0.03976456000000003
+      name "Apple_2_4_0"
+    }
+    Apple {
+      translation -2.20474196349047 12.312670866225295 0.03976456000000003
+      rotation 0.7587109298593753 0.5768332753191604 -0.30268977088182525 0.9870096850118855
+      name "Apple_2_4_1"
+    }
+    Apple {
+      translation -3.051430403456346 10.605318479034842 0.03976456000000003
+      rotation -0.1490643627785979 0.9882991905772157 0.03231912210798532 -3.0604673583362527
+      name "Apple_2_4_2"
+    }
+    Apple {
+      translation -1.6551128214163953 8.42607939623267 0.03976456000000003
+      name "Apple_2_4_3"
+    }
+    Apple {
+      translation -2.3233474396356604 8.231658696080089 0.03976456000000003
+      name "Apple_2_4_4"
+    }
+    Apple {
+      translation -3.843076497097133 9.069663894647611 0.03976456000000003
+      rotation 0.7458582814740199 -0.6640495880244875 -0.05228354044180669 1.9251376720290108
+      name "Apple_2_4_5"
+    }
+    Apple {
+      translation -3.703126608351628 9.807148903811674 0.03976456000000003
+      rotation -0.05867870958488898 0.16161510987995525 0.9851077937464218 1.131095623373449
+      name "Apple_2_4_6"
+    }
+    Apple {
+      translation -1.048979011659702 7.667823768070706 0.03976456000000003
+      name "Apple_2_4_7"
+    }
+    Apple {
+      translation -1.606868504339047 7.773523430973951 0.03976456000000003
+      name "Apple_2_4_8"
+    }
+    Apple {
+      translation -2.0550093139103804 8.780748613517652 0.03976456000000003
+      name "Apple_2_4_9"
+    }
+    Apple {
+      translation -4.028982409564462 7.038044964018079 0.03976456000000003
+      name "Apple_2_4_10"
+    }
+    Apple {
+      translation -2.4154747321067003 8.212309991581456 0.03976456000000003
+      name "Apple_2_4_11"
+    }
+    Apple {
+      translation -4.582259712599342 9.275287254074795 0.03976456000000003
+      name "Apple_2_4_12"
+    }
+    Apple {
+      translation -2.599847845958321 6.831598656932771 0.03976456000000003
+      name "Apple_2_4_13"
+    }
+    Apple {
+      translation -4.3873085027539585 8.76135115759445 0.03976456000000003
+      name "Apple_2_4_14"
+    }
+    Apple {
+      translation -0.9481787473546939 15.379220596019186 0.03976456000000003
+      rotation -0.9951203259038616 0.010860709878433296 -0.09806927120117116 2.0542796108085275
+      name "Apple_2_5_0"
+    }
+    Apple {
+      translation -1.1189245117319546 15.686448059193589 0.03976456000000003
+      name "Apple_2_5_1"
+    }
+    Apple {
+      translation -2.3560709273058666 16.458666702446592 0.03976456000000003
+      name "Apple_2_5_2"
+    }
+    Apple {
+      translation -3.240056526867806 13.08448028777451 0.03976456000000003
+      name "Apple_2_5_3"
+    }
+    Apple {
+      translation -3.477659515042304 17.132114405750887 0.03976456000000003
+      name "Apple_2_5_4"
+    }
+    Apple {
+      translation -4.276457222418283 14.323378300045263 0.03976456000000003
+      rotation -0.6167796662835626 0.7314563108186201 0.2907825796411325 2.56163400423408
+      name "Apple_2_5_5"
+    }
+    Apple {
+      translation -2.081799722886396 16.1594508623291 0.03976456000000003
+      name "Apple_2_5_6"
+    }
+    Apple {
+      translation -0.9002555043622805 13.145358355932338 0.03976456000000003
+      rotation 0.8851661000943587 0.11209491658489056 0.451570265761122 1.5531373639623827
+      name "Apple_2_5_7"
+    }
+    Apple {
+      translation -3.6016957464681907 15.270093710111636 0.03976456000000003
+      rotation -0.7714742668421696 0.5169669201845954 -0.37090788483825876 1.6360394400048042
+      name "Apple_2_5_8"
+    }
+    Apple {
+      translation -3.208792858009539 14.408958734825976 0.03976456000000003
+      name "Apple_2_5_9"
+    }
+    Apple {
+      translation -2.755928166175872 16.543836159333885 0.03976456000000003
+      rotation 0.9434682251588355 0.33146298151624176 -1.8584109475410445e-14 -3.1204052397179276
+      name "Apple_2_5_10"
+    }
+    Apple {
+      translation -3.0642027579380042 15.117751514337648 0.03976456000000003
+      rotation -0.43509509197961976 0.3009444682884423 0.8486016073174933 2.3936144991310595
+      name "Apple_2_5_11"
+    }
+    Apple {
+      translation -4.209752735891312 14.745380948874317 0.03976456000000003
+      name "Apple_2_5_12"
+    }
+    Apple {
+      translation -3.7834830617418054 15.352205450284352 0.03976456000000003
+      rotation -0.06808955652163808 -0.9901980210281809 0.12194954466729585 1.4931541705355145
+      name "Apple_2_5_13"
+    }
+    Apple {
+      translation -2.488959493393834 15.783942976902154 0.03976456000000003
+      rotation 0.9434682251588355 0.3314629815162428 -1.8580431729564966e-14 3.1204052397180133
+      name "Apple_2_5_14"
+    }
+    Orange {
+      translation 2.688707886979604 -13.233750078240362 0.044686080000000045
+      rotation 0.9068277277270096 -0.13459712268007956 0.39943345727631785 1.5276594907016234
+      name "Orange_3_0_0"
+    }
+    Orange {
+      translation 2.454352718600156 -15.539159774651944 0.044686080000000045
+      name "Orange_3_0_1"
+    }
+    Orange {
+      translation 2.1166085237879155 -14.753637620829897 0.044686080000000045
+      name "Orange_3_0_2"
+    }
+    Orange {
+      translation 3.478488020784711 -13.608417326491628 0.044686080000000045
+      rotation 0.31314476018710596 0.9480910201758102 0.05535139229822109 0.839418906365605
+      name "Orange_3_0_3"
+    }
+    Orange {
+      translation 5.009406731131201 -13.190977086156359 0.044686080000000045
+      rotation -0.9648781056841842 -0.06518318995176431 0.254482598460116 1.0048931413682856
+      name "Orange_3_0_4"
+    }
+    Orange {
+      translation 4.060825968908201 -16.55913905523562 0.044686080000000045
+      name "Orange_3_0_5"
+    }
+    Orange {
+      translation 2.826973725263214 -12.81490726418227 0.044686080000000045
+      rotation 0.6364563332524047 -0.7712479566175591 -0.009996263108973712 0.1867228094537657
+      name "Orange_3_0_6"
+    }
+    Orange {
+      translation 2.1108876870456053 -14.645797485020667 0.044686080000000045
+      name "Orange_3_0_7"
+    }
+    Orange {
+      translation 1.972938464243239 -14.946251334837896 0.044686080000000045
+      name "Orange_3_0_8"
+    }
+    Orange {
+      translation 3.376133314154143 -16.220875420794002 0.044686080000000045
+      rotation -0.5119336016194136 -0.8590228777847133 0.001919107981548239 0.11173207608589429
+      name "Orange_3_0_9"
+    }
+    Orange {
+      translation 3.196180700466177 -15.266825220168647 0.044686080000000045
+      rotation 0.7835726421207541 -0.6212923251839174 -0.0031242899132670767 -2.4747783945815454
+      name "Orange_3_0_10"
+    }
+    Orange {
+      translation 2.4494829658533757 -13.295579068155899 0.044686080000000045
+      name "Orange_3_0_11"
+    }
+    Orange {
+      translation 4.564928671791355 -13.7170277669892 0.044686080000000045
+      rotation 0.2364214790218165 -0.17289092772592665 0.956145183205566 -2.4962788061393972
+      name "Orange_3_0_12"
+    }
+    Orange {
+      translation 2.860331613355948 -12.670032450194917 0.044686080000000045
+      rotation 0.7849158964414801 0.6195551820775805 -0.007642766140853493 -3.002569367584168
+      name "Orange_3_0_13"
+    }
+    Orange {
+      translation 3.3824162256828667 -14.908888621719578 0.044686080000000045
+      rotation 0.9759677316700875 0.14925102354019265 0.15878009544948948 2.460480853438023
+      name "Orange_3_0_14"
+    }
+    Orange {
+      translation 1.615987969965982 -8.839626685599987 0.044686080000000045
+      rotation 0.6814289976841497 -0.36220948526113755 -0.6359707618295334 2.842371739848815
+      name "Orange_3_1_0"
+    }
+    Orange {
+      translation 2.6308081365066953 -8.74237819828394 0.044686080000000045
+      rotation -0.48346100513214857 0.6444010690937622 0.592463263559378 2.7621531853706105
+      name "Orange_3_1_1"
+    }
+    Orange {
+      translation 2.7070583105397286 -7.62688624893746 0.044686080000000045
+      rotation -0.9967071475112175 0.008625342392328067 0.08062546476559022 0.056407400055795
+      name "Orange_3_1_2"
+    }
+    Orange {
+      translation 3.1593738866309873 -7.268337168480461 0.044686080000000045
+      rotation -0.18635068649562597 0.9824397725614938 -0.009247428395468361 2.3359377031086535
+      name "Orange_3_1_3"
+    }
+    Orange {
+      translation 3.659040264858559 -10.082310099195057 0.044686080000000045
+      rotation 0.023700571042304393 -0.8863090208821502 -0.46248740786662806 1.2147690290107398
+      name "Orange_3_1_4"
+    }
+    Orange {
+      translation 1.6154255718520991 -7.703471705554675 0.044686080000000045
+      name "Orange_3_1_5"
+    }
+    Orange {
+      translation 2.627880652739539 -10.377693596299554 0.044686080000000045
+      name "Orange_3_1_6"
+    }
+    Orange {
+      translation 3.4967972459242174 -9.757694747583496 0.044686080000000045
+      rotation -0.3700102645800702 0.8788840594971586 -0.3010900431219557 -3.108709184282966
+      name "Orange_3_1_7"
+    }
+    Orange {
+      translation 2.6121230708566587 -10.742842587727159 0.044686080000000045
+      rotation 0.8974938425760857 0.44099222261285836 0.00553733988333246 -2.440710356991158
+      name "Orange_3_1_8"
+    }
+    Orange {
+      translation 2.67917662272917 -8.862594746277725 0.044686080000000045
+      rotation -0.49158182025554487 0.8307073735934003 -0.261290209253619 3.127210157130403
+      name "Orange_3_1_9"
+    }
+    Orange {
+      translation 4.648990673510846 -10.092968202392075 0.044686080000000045
+      name "Orange_3_1_10"
+    }
+    Orange {
+      translation 4.773217527782732 -10.031565530518964 0.044686080000000045
+      rotation 0.8140919342650281 -0.5807153468505468 -0.004899846617450488 0.8479888049454346
+      name "Orange_3_1_11"
+    }
+    Orange {
+      translation 1.2889896698982335 -9.571799620746711 0.044686080000000045
+      rotation -0.49932530606563913 0.8217131273315 -0.27470306713530146 2.3298557411750633
+      name "Orange_3_1_12"
+    }
+    Orange {
+      translation 2.178351826515069 -6.9743722089892195 0.044686080000000045
+      rotation 0.003310849213790918 -0.9999945189743404 1.728470262173774e-05 0.5920770468436809
+      name "Orange_3_1_13"
+    }
+    Orange {
+      translation 4.571666873177316 -6.938283496815183 0.044686080000000045
+      rotation 0.5038898331732606 0.6064698812545413 -0.615052289773582 1.7733954681933823
+      name "Orange_3_1_14"
+    }
+    Orange {
+      translation 2.326164548173659 9.216243374673908 0.04468608000004651
+      rotation 0.9142161196006732 -0.009950261315340991 -0.4051047752891144 -2.5908039539553425
+      name "Orange_3_4_0"
+    }
+    Orange {
+      translation 1.6660399079820079 10.037098544591183 0.04468608000004651
+      rotation -0.9985904412589042 -0.05307664848746138 3.4184101876107463e-06 -1.6848132328451184
+      name "Orange_3_4_1"
+    }
+    Orange {
+      translation 3.7341682570099097 7.9674550550181005 0.044686080000000045
+      name "Orange_3_4_2"
+    }
+    Orange {
+      translation 11.031172500201478 9.339077502119213 0.044686080000000045
+      rotation -0.4208218753627686 -0.7769193178342216 -0.4683004620883584 1.9350148167368237
+      name "Orange_3_4_3"
+    }
+    Orange {
+      translation 3.973320965132249 8.902259094093878 0.044686080000000045
+      name "Orange_3_4_4"
+    }
+    Orange {
+      translation 2.3465132009311227 7.653808825615318 0.044686080000000045
+      name "Orange_3_4_5"
+    }
+    Orange {
+      hidden linearVelocity_0 -0.0017708264140328153 -0.002842373763073757 6.719604493783412e-18
+      hidden angularVelocity_0 0.06177824132619811 -0.03848844334765501 3.104020351237781e-05
+      translation 2.6530022368946207 9.76530747936779 0.04468608
+      rotation -0.8562459086508046 0.5161782658282732 -0.020073410404676872 -1.5778409362590278
+      name "Orange_3_4_6"
+    }
+    Orange {
+      translation 3.606259597085777 6.850979566455113 0.044686080000000045
+      name "Orange_3_4_7"
+    }
+    Orange {
+      translation 2.1683956946299072 11.176715782985006 0.044686080000000045
+      name "Orange_3_4_8"
+    }
+    Orange {
+      translation 4.500278632656476 9.403743366236757 0.044686080000000045
+      name "Orange_3_4_9"
+    }
+    Orange {
+      translation 3.9359178227181633 6.979178803547493 0.044686080000000045
+      name "Orange_3_4_10"
+    }
+    Orange {
+      translation 1.1735882580390609 7.948324883217492 0.044686080000000045
+      name "Orange_3_4_11"
+    }
+    Orange {
+      translation 3.95756481916463 9.85186243945261 0.044686080000000045
+      name "Orange_3_4_12"
+    }
+    Orange {
+      translation 1.8484241300234605 8.911929823636804 0.044686080000000045
+      name "Orange_3_4_13"
+    }
+    Orange {
+      translation 2.9472768768049415 11.211860732814632 0.044686080000000045
+      name "Orange_3_4_14"
+    }
+    Orange {
+      translation 2.9542124152296303 16.634274773721224 0.044686080000000045
+      name "Orange_3_5_0"
+    }
+    Orange {
+      translation 0.6859119393542571 16.1057 0.044686080000000045
+      rotation 0 -1 0 0.09023328996996549
+      name "Orange_3_5_1"
+    }
+    Orange {
+      translation 1.930740775239639 16.831199999999995 0.044686080000000045
+      rotation 0.7743287525039417 0.09140025321378151 0.6261477275836318 -2.9164890103360115
+      name "Orange_3_5_2"
+    }
+    Orange {
+      translation 2.5992433982292407 15.955478879659864 0.044686080000000045
+      rotation 0.9978265829637726 -0.059796809363296906 -0.027684868083681282 -2.165927221312945
+      name "Orange_3_5_3"
+    }
+    Orange {
+      translation 4.758882120260214 16.203728229872226 0.044686080000000045
+      rotation 0.963009072020758 -0.1877674883815224 -0.1932793251038849 2.39359650811935
+      name "Orange_3_5_4"
+    }
+    Orange {
+      translation 0.4956880555939774 15.181560992309159 0.044686080000000045
+      rotation -0.02972728470678735 0.7603984650883997 -0.6487761268998479 2.293565818431668
+      name "Orange_3_5_5"
+    }
+    Orange {
+      translation 3.427991975964765 13.723419386886764 0.044686080000000045
+      rotation 0.5668336667155867 0.8122611936589634 0.13759123356333022 2.0167633273272285
+      name "Orange_3_5_6"
+    }
+    Orange {
+      translation 2.442368641709533 13.599676618053499 0.044686080000000045
+      rotation 0.9274351699471259 -0.19552081839015237 0.3188034114014315 1.4510178382425356
+      name "Orange_3_5_7"
+    }
+    Orange {
+      translation 4.60771772677154 16.584543750452116 0.044686080000000045
+      name "Orange_3_5_8"
+    }
+    Orange {
+      translation 2.0788050607009465 14.126858103198876 0.044686080000000045
+      rotation -0.9988830480895611 -0.047196157239226356 0.0022757374976386108 1.8802253650585852
+      name "Orange_3_5_9"
+    }
+    Orange {
+      translation 0.8910607673406936 15.371973788000453 0.04468607999999999
+      rotation -0.6537847071823568 0.39450626481981227 0.6457014508829914 1.0236156354525583
+      name "Orange_3_5_10"
+    }
+    Orange {
+      translation 1.441585265064678 14.818634237345417 0.044686080000000045
+      rotation 0.01845553932863109 0.9996503166169399 0.018937728368026784 1.4725324414629681
+      name "Orange_3_5_11"
+    }
+    Orange {
+      translation 2.2357992181955897 13.594495992295482 0.044686080000000045
+      rotation -0.22088704489354774 -0.9331505001959876 0.28361780159604577 1.9399571245879526
+      name "Orange_3_5_12"
+    }
+    Orange {
+      translation 4.453343066460564 13.451965253548845 0.044686080000000045
+      name "Orange_3_5_13"
+    }
+    Orange {
+      translation 1.1606050680319426 15.020099836606937 0.044686080000000045
+      rotation 1.0550374019743634e-05 -0.9999999999438002 -1.0436843005493253e-06 0.3611984767769709
+      name "Orange_3_5_14"
+    }
+    Orange {
+      translation 9.614462935464307 -13.545346572170565 0.044686080000000045
+      name "Orange_4_0_0"
+    }
+    Orange {
+      translation 11.3041930167035 -15.67763026197135 0.044686080000000045
+      name "Orange_4_0_1"
+    }
+    Orange {
+      translation 8.10984189450061 -15.455564272506841 0.044686080000000045
+      name "Orange_4_0_2"
+    }
+    Orange {
+      translation 8.075606328321312 -14.928088339687319 0.044686080000000045
+      name "Orange_4_0_3"
+    }
+    Orange {
+      translation 8.49985149357714 -12.80183272038293 0.044686080000000045
+      name "Orange_4_0_4"
+    }
+    Orange {
+      translation 10.643963616763672 -16.490129225180503 0.044686080000000045
+      name "Orange_4_0_5"
+    }
+    Orange {
+      translation 9.924872013885238 -14.60827865104182 0.044686080000000045
+      name "Orange_4_0_6"
+    }
+    Orange {
+      translation 10.173493835437663 -13.593803167096048 0.044686080000000045
+      name "Orange_4_0_7"
+    }
+    Orange {
+      translation 11.23896954522828 -15.809096520298032 0.044686080000000045
+      name "Orange_4_0_8"
+    }
+    Orange {
+      translation 8.919593986438674 -16.485151386942565 0.044686080000000045
+      name "Orange_4_0_9"
+    }
+    Orange {
+      translation 9.212806965612575 -14.028736221105557 0.044686080000000045
+      name "Orange_4_0_10"
+    }
+    Orange {
+      translation 7.367261854299063 -13.678432572831301 0.044686080000000045
+      name "Orange_4_0_11"
+    }
+    Orange {
+      translation 7.511080587307904 -16.26177075652645 0.044686080000000045
+      name "Orange_4_0_12"
+    }
+    Orange {
+      translation 10.942438969551874 -14.419048048702132 0.044686080000000045
+      name "Orange_4_0_13"
+    }
+    Orange {
+      translation 9.78820346594626 -14.778098699247774 0.044686080000000045
+      name "Orange_4_0_14"
+    }
+    Orange {
+      translation 8.92597034804148 -6.153296838326207 0.044686080000000045
+      rotation 0.08023056716690793 0.7842006413411906 0.6152986349831614 1.6071255081185898
+      name "Orange_4_1_0"
+    }
+    Orange {
+      translation 7.3751734796693675 -10.663227999097394 0.044686080000000045
+      name "Orange_4_1_1"
+    }
+    Orange {
+      translation 86.56989046242471 -3.986758931707353 0.044686080000000045
+      rotation 0.1269965737299142 0.8405188565868177 -0.5266876892265959 -3.1256482937624983
+      name "Orange_4_1_2"
+    }
+    Orange {
+      translation 10.551579156322871 -9.599287050803273 0.044686080000000045
+      name "Orange_4_1_3"
+    }
+    Orange {
+      translation 8.177607735403736 -7.229143500827078 0.044686080000000045
+      name "Orange_4_1_4"
+    }
+    Orange {
+      translation 9.935988525359456 -10.379141124345203 0.044686080000000045
+      name "Orange_4_1_5"
+    }
+    Orange {
+      translation 6.92392518493128 -9.583627911984767 0.044686080000000045
+      name "Orange_4_1_6"
+    }
+    Orange {
+      translation 10.299670686454842 -8.46869246448888 0.044686080000000045
+      name "Orange_4_1_7"
+    }
+    Orange {
+      translation 9.600814169594036 -9.856047648502495 0.044686080000000045
+      name "Orange_4_1_8"
+    }
+    Orange {
+      translation 8.077919750237935 -7.744013925473148 0.044686080000000045
+      name "Orange_4_1_9"
+    }
+    Orange {
+      translation 7.756044344644852 -10.528220059407209 0.044686080000000045
+      name "Orange_4_1_10"
+    }
+    Orange {
+      translation 9.678270870193098 -8.558937933595459 0.044686080000000045
+      name "Orange_4_1_11"
+    }
+    Orange {
+      translation 8.77218035820713 -6.484343641885927 0.044686080000000045
+      name "Orange_4_1_12"
+    }
+    Orange {
+      translation 7.947495179517656 -8.445967187653947 0.044686080000000045
+      name "Orange_4_1_13"
+    }
+    Orange {
+      translation 7.135295443357865 -8.890168683382623 0.044686080000000045
+      name "Orange_4_1_14"
+    }
+    Orange {
+      translation 9.354074740520794 -1.5601026052793272 0.044686080000000045
+      rotation 0.8439847312931006 0.5118321297915127 -0.16036721690294783 -2.7826666773034896
+      name "Orange_4_2_0"
+    }
+    Orange {
+      translation 8.196172139576714 -4.3356000047367145 0.044686080000000045
+      name "Orange_4_2_1"
+    }
+    Orange {
+      translation 10.323280455337176 -1.8316912185017844 0.044686080000000045
+      name "Orange_4_2_2"
+    }
+    Orange {
+      translation 10.891620577028844 -3.4486281764392928 0.044686080000000045
+      rotation -0.467682565992879 0.7173433067189755 -0.5164219183688877 0.920600811641449
+      name "Orange_4_2_3"
+    }
+    Orange {
+      translation 8.255225078395366 -3.6948732624893297 0.044686080000000045
+      name "Orange_4_2_4"
+    }
+    Orange {
+      translation 8.703418685409682 -4.279271313771607 0.044686080000000045
+      name "Orange_4_2_5"
+    }
+    Orange {
+      translation 15.97676870420277 -0.8510809228227543 0.044686080000000045
+      rotation -0.5938854584902751 0.8043755947307961 -0.01673214855522019 -2.3067284928873732
+      name "Orange_4_2_6"
+    }
+    Orange {
+      translation 7.999697345335491 -2.1269762029215817 0.044686080000000045
+      name "Orange_4_2_7"
+    }
+    Orange {
+      translation 9.492779276631913 -1.0548464289428914 0.044686080000000045
+      rotation 0.997223396855195 0.07446809181509768 -8.124316883523674e-06 -2.852372101535566
+      name "Orange_4_2_8"
+    }
+    Orange {
+      translation 10.851323652479428 -2.689896034463192 0.044686080000000045
+      rotation 0.5791011733637195 0.6475228884688821 0.495334169947601 0.6967022448151454
+      name "Orange_4_2_9"
+    }
+    Orange {
+      translation 8.143847321624495 -2.831210932881668 0.044686080000000045
+      name "Orange_4_2_10"
+    }
+    Orange {
+      translation 9.614446269325569 -1.8617586661620196 0.044686080000000045
+      rotation 0.19096444266423135 0.9815969425797687 -0.00015477722673352433 -2.275498042677249
+      name "Orange_4_2_11"
+    }
+    Orange {
+      translation 10.142277654231851 -3.3620870306035218 0.044686080000000045
+      name "Orange_4_2_12"
+    }
+    Orange {
+      translation 11.2636664374904 -3.4178291958539764 0.044686080000000045
+      rotation -0.12618625386934354 0.9907978821138004 -0.04895493982459029 -3.0506772479772017
+      name "Orange_4_2_13"
+    }
+    Orange {
+      translation 8.788599741142816 -0.6951027882917262 0.044686080000000045
+      rotation 0.9238574102459929 -0.1534359446894768 0.3506349902830795 0.9204860251332029
+      name "Orange_4_2_14"
+    }
+    Orange {
+      translation 9.824474749837071 4.416537467731752 0.044686080000000045
+      name "Orange_4_3_0"
+    }
+    Orange {
+      translation 46.24449643890848 4.149039077104436 0.044686080000000045
+      rotation -0.7027601971032602 -0.7009189263822573 0.12182267443514115 0.7203859196183967
+      name "Orange_4_3_1"
+    }
+    Orange {
+      translation 46.24407995770504 4.241718916652596 0.044686080000000045
+      rotation -0.08305031208060153 0.942578216164819 -0.3234949027030605 2.4614455102781814
+      name "Orange_4_3_2"
+    }
+    Orange {
+      translation 10.92285303339264 2.4326417778080396 0.044686080000000045
+      name "Orange_4_3_3"
+    }
+    Orange {
+      translation 8.961613821411676 5.106293789272105 0.044686080000000045
+      rotation 0.9112046219110884 -0.4118947928380211 -0.006986890638478075 2.566364306515377
+      name "Orange_4_3_4"
+    }
+    Orange {
+      translation 8.421739452824124 3.1949665205665703 0.044686080000000045
+      rotation 0.3696887738889957 -0.5947220302626162 0.7138878883835772 0.15084678028963724
+      name "Orange_4_3_5"
+    }
+    Orange {
+      translation 8.04189494592208 2.898408263525978 0.044686080000000045
+      rotation 0.9990008561945884 0.03346453002749279 0.029621184184944447 2.522856804352126
+      name "Orange_4_3_6"
+    }
+    Orange {
+      translation 10.14936944071807 4.4151608089565 0.044686080000000045
+      name "Orange_4_3_7"
+    }
+    Orange {
+      translation 10.265224659011562 3.1687354640033543 0.044686080000000045
+      name "Orange_4_3_8"
+    }
+    Orange {
+      translation 9.342443381268648 2.3598520523213473 0.044686080000000045
+      name "Orange_4_3_9"
+    }
+    Orange {
+      translation 8.045276330878368 3.208831869937702 0.044686080000000045
+      rotation 0.9852571338383417 -0.17100296116831196 0.005134928658205062 3.0753553438179044
+      name "Orange_4_3_10"
+    }
+    Orange {
+      translation 9.206489782418748 0.9490917397426131 0.044686080000000045
+      name "Orange_4_3_11"
+    }
+    Orange {
+      translation 8.382733863396814 2.5679618654959833 0.044686080000000045
+      rotation 0.7510710818018201 0.6590645076239121 0.03906667213231755 1.2847665491126667
+      name "Orange_4_3_12"
+    }
+    Orange {
+      translation 9.6116820103891 -2.5986573466026046 0.044686080000000045
+      rotation -0.5853743269111849 0.519495200620869 0.6224641627637373 -3.0032841065466362
+      name "Orange_4_3_13"
+    }
+    Orange {
+      translation 46.243670387445135 4.332860186045861 0.044686080000000045
+      rotation -0.23393471744297242 0.9584586041028164 0.16319207148681403 0.4942241033918277
+      name "Orange_4_3_14"
+    }
+    Orange {
+      translation 8.276409873049618 7.692838664906828 0.044686080000000045
+      rotation 0.18297259456103973 0.9737076618384306 -0.1356997380864742 2.4616908234349277
+      name "Orange_4_4_0"
+    }
+    Orange {
+      translation 9.6876557660651 8.895547073846114 0.044686080000000045
+      name "Orange_4_4_1"
+    }
+    Orange {
+      translation 8.756359515569125 11.18123939078378 0.044686080000000045
+      rotation -0.6280039741337828 -0.20636146300493682 0.7503505547799888 -2.234034561963292
+      name "Orange_4_4_2"
+    }
+    Orange {
+      translation 9.504702848060765 10.770718876034982 0.044686080000000045
+      rotation -0.6943918633762486 -0.7051455701104239 -0.14349099285497643 1.9376749913024716
+      name "Orange_4_4_3"
+    }
+    Orange {
+      translation 9.605388095656041 10.68270492660003 0.044686080000000045
+      rotation 0.7639212050046708 0.5252328650587264 0.3749064283343428 0.5216900363092357
+      name "Orange_4_4_4"
+    }
+    Orange {
+      translation 10.117988256884306 7.428291845499077 0.044686080000000045
+      name "Orange_4_4_5"
+    }
+    Orange {
+      translation 5.49001230392761 11.194426488041538 0.044686080000000045
+      rotation 0.17761796246190545 -0.25843316565216706 0.9495599814134337 1.908487593860571
+      name "Orange_4_4_6"
+    }
+    Orange {
+      translation 10.490308993780516 7.66275813127761 0.044686080000000045
+      name "Orange_4_4_7"
+    }
+    Orange {
+      translation 7.513503524327619 9.511100928438246 0.044686080000000045
+      rotation -0.6310965227334949 -0.7493880225305176 0.20033664338181262 1.225362289178146
+      name "Orange_4_4_8"
+    }
+    Orange {
+      translation 10.920772497367663 9.842396786675021 0.044686080000000045
+      rotation 0.29897097334465034 -0.5588656131019495 -0.7734892265503989 1.3095666012485976
+      name "Orange_4_4_9"
+    }
+    Orange {
+      translation 9.537448876785144 8.185908199789594 0.044686080000000045
+      name "Orange_4_4_10"
+    }
+    Orange {
+      translation 10.501625580958308 10.173084861898237 0.044686080000000045
+      name "Orange_4_4_11"
+    }
+    Orange {
+      translation 9.479368534450874 8.454760804719934 0.044686080000000045
+      name "Orange_4_4_12"
+    }
+    Orange {
+      translation 9.89061942380872 10.433611238661154 0.044686080000000045
+      name "Orange_4_4_13"
+    }
+    Orange {
+      translation 8.007029759900986 9.18999219878178 0.044686080000000045
+      rotation 0.20211879388219522 -0.9247975948249855 0.32233119887086437 0.5747863819302745
+      name "Orange_4_4_14"
+    }
+    Orange {
+      translation 12.330899220271961 11.256729376120857 0.044686080000000045
+      rotation 0.4065718591332343 0.5749878746503516 -0.7099917375336259 2.006369566297588
+      name "Orange_4_5_0"
+    }
+    Orange {
+      translation 7.877907869523853 15.197894945036323 0.044686080000000045
+      name "Orange_4_5_1"
+    }
+    Orange {
+      translation 8.28052877450425 14.648433334975527 0.044686080000000045
+      rotation 0.5453413878270421 0.21545155318235965 0.810051479200047 2.3889554206119166
+      name "Orange_4_5_2"
+    }
+    Orange {
+      translation 7.8797848458704305 15.002719567570917 0.044686080000000045
+      name "Orange_4_5_3"
+    }
+    Orange {
+      translation 6.426258696276885 14.795197820472831 0.044686080000000045
+      rotation 0.8470362311272484 0.09210796267779392 -0.5234937882812868 1.5025522175880104
+      name "Orange_4_5_4"
+    }
+    Orange {
+      translation 10.328717406494729 16.166888992289113 0.044686080000000045
+      name "Orange_4_5_5"
+    }
+    Orange {
+      translation 9.714052758943026 13.058808619960285 0.044686080000000045
+      rotation -0.8640745478442695 0.4815845765030918 -0.1464632084929829 0.5139123817048352
+      name "Orange_4_5_6"
+    }
+    Orange {
+      translation 7.74345349004869 16.38143526198438 0.044686080000000045
+      name "Orange_4_5_7"
+    }
+    Orange {
+      translation 10.19289542966028 12.887673998582624 0.044686080000000045
+      name "Orange_4_5_8"
+    }
+    Orange {
+      translation 12.036020544848862 10.780029870756744 0.044686080000000045
+      rotation 0.3595257836396837 0.3204597422151755 0.8763827728325418 2.20914928770753
+      name "Orange_4_5_9"
+    }
+    Orange {
+      translation 6.475167379324402 15.140969755664765 0.044686080000000045
+      rotation 0.19747285418457783 0.9169678799858186 -0.3466617644542153 0.5473039023121203
+      name "Orange_4_5_10"
+    }
+    Orange {
+      translation 7.309574015499958 14.770899397594516 0.044686080000000045
+      rotation -0.3024287482327655 0.25946003327373784 0.9171790138113461 1.355661261350786
+      name "Orange_4_5_11"
+    }
+    Orange {
+      translation 3.1612208554995336 13.759915497023597 0.044686080000000045
+      rotation 0.7165275023834751 0.5075343437900643 0.47853654844921506 -2.9251451882321837
+      name "Orange_4_5_12"
+    }
+    Orange {
+      translation 8.824349346674962 13.735513305979728 0.044686080000000045
+      name "Orange_4_5_13"
+    }
+    Orange {
+      translation 8.674472803409078 13.435998898112203 0.044686080000000045
+      rotation -0.22778670099962317 0.5866790544056156 0.7771234818028864 1.6493324428397838
+      name "Orange_4_5_14"
+    }
+    Orange {
+      translation 14.302572101296414 -16.300147582491036 0.044686080000000045
+      name "Orange_5_0_0"
+    }
+    Orange {
+      translation 16.429463270816925 -14.088217125528553 0.044686080000000045
+      name "Orange_5_0_1"
+    }
+    Orange {
+      translation 13.905171245616144 -15.905012992927555 0.044686080000000045
+      name "Orange_5_0_2"
+    }
+    Orange {
+      translation 14.790701400452612 -13.486934635258915 0.044686080000000045
+      name "Orange_5_0_3"
+    }
+    Orange {
+      translation 15.820970774026375 -16.945319768391943 0.044686080000000045
+      name "Orange_5_0_4"
+    }
+    Orange {
+      translation 14.603855205964267 -16.646407916213473 0.044686080000000045
+      name "Orange_5_0_5"
+    }
+    Orange {
+      translation 14.476602911482031 -16.30805581540334 0.044686080000000045
+      rotation 0.26062256709777953 -0.8990874085533989 -0.3517352829900593 1.9316928193010459
+      name "Orange_5_0_6"
+    }
+    Orange {
+      translation 14.09962513277683 -12.718195168032047 0.044686080000000045
+      name "Orange_5_0_7"
+    }
+    Orange {
+      translation 16.893680753270143 -14.885761923960445 0.044686080000000045
+      name "Orange_5_0_8"
+    }
+    Orange {
+      translation 15.821463117539148 -13.689722346929436 0.044686080000000045
+      name "Orange_5_0_9"
+    }
+    Orange {
+      translation 13.94276266475555 -13.126575798483094 0.044686080000000045
+      name "Orange_5_0_10"
+    }
+    Orange {
+      translation 16.85323564121601 -16.28518095600234 0.044686080000000045
+      name "Orange_5_0_11"
+    }
+    Orange {
+      translation 16.332376460871007 -13.904380911278658 0.044686080000000045
+      name "Orange_5_0_12"
+    }
+    Orange {
+      translation 15.303452576424089 -16.044168310682103 0.044686080000000045
+      name "Orange_5_0_13"
+    }
+    Orange {
+      translation 16.786038784081835 -15.192221584087424 0.044686080000000045
+      name "Orange_5_0_14"
+    }
+    Orange {
+      translation 14.840281852463912 -7.508570489017002 0.044686080000000045
+      name "Orange_5_1_0"
+    }
+    Orange {
+      translation 15.86985893125284 -8.643745619517926 0.044686080000000045
+      name "Orange_5_1_1"
+    }
+    Orange {
+      translation 13.520814546432286 -9.138359980470304 0.044686080000000045
+      name "Orange_5_1_2"
+    }
+    Orange {
+      translation 13.167001685613194 -8.524287270012872 0.044686080000000045
+      name "Orange_5_1_3"
+    }
+    Orange {
+      translation 13.253099363163107 -10.38497124004985 0.044686080000000045
+      name "Orange_5_1_4"
+    }
+    Orange {
+      translation 16.730381753441524 -9.28349088180001 0.044686080000000045
+      name "Orange_5_1_5"
+    }
+    Orange {
+      translation 16.533105545348526 -8.532516090156715 0.044686080000000045
+      name "Orange_5_1_6"
+    }
+    Orange {
+      translation 15.221947184807343 -6.95714945613944 0.044686080000000045
+      name "Orange_5_1_7"
+    }
+    Orange {
+      translation 13.160893905984874 -9.202543796648769 0.044686080000000045
+      name "Orange_5_1_8"
+    }
+    Orange {
+      translation 14.87590023513603 -8.193839354575902 0.044686080000000045
+      name "Orange_5_1_9"
+    }
+    Orange {
+      translation 14.339526373936156 -10.560876695982287 0.044686080000000045
+      name "Orange_5_1_10"
+    }
+    Orange {
+      translation 16.226700435478094 -7.2839445896286295 0.044686080000000045
+      name "Orange_5_1_11"
+    }
+    Orange {
+      translation 15.010225592315317 -7.869380887634666 0.044686080000000045
+      name "Orange_5_1_12"
+    }
+    Orange {
+      translation 15.763463043478557 -9.92485778892626 0.044686080000000045
+      name "Orange_5_1_13"
+    }
+    Orange {
+      translation 16.058511808222146 -11.22361358482383 0.044686080000000045
+      name "Orange_5_1_14"
+    }
+    Orange {
+      translation 16.097721099091693 -3.392559452195357 0.044686080000000045
+      name "Orange_5_2_0"
+    }
+    Orange {
+      translation 17.535640317918094 -2.9667939673759456 0.044686080000000045
+      rotation 0.7825171826999642 -0.6225766045466041 0.008076524656829436 1.8944967568651068
+      name "Orange_5_2_1"
+    }
+    Orange {
+      translation 13.77546258092536 -3.9160794434693633 0.044686080000000045
+      name "Orange_5_2_2"
+    }
+    Orange {
+      translation 15.131739107767379 -3.6319972679055192 0.044686080000000045
+      name "Orange_5_2_3"
+    }
+    Orange {
+      translation 16.042905222447907 -3.5343007029509947 0.044686080000000045
+      name "Orange_5_2_4"
+    }
+    Orange {
+      translation 13.341730560042118 -2.3162525933944202 0.044686080000000045
+      name "Orange_5_2_5"
+    }
+    Orange {
+      translation 16.442171870414505 -2.012467969611679 0.044686080000000045
+      name "Orange_5_2_6"
+    }
+    Orange {
+      translation 17.17791153906693 -2.55064983370957 0.044686080000000045
+      name "Orange_5_2_7"
+    }
+    Orange {
+      translation 14.941696701696488 -1.5103196502892309 0.044686080000000045
+      name "Orange_5_2_8"
+    }
+    Orange {
+      translation 17.01590347630945 -2.8091480127930923 0.044686080000000045
+      name "Orange_5_2_9"
+    }
+    Orange {
+      translation 15.844159149767822 -2.4446200446820914 0.044686080000000045
+      name "Orange_5_2_10"
+    }
+    Orange {
+      translation 13.394314767278964 -3.2652284446204716 0.044686080000000045
+      name "Orange_5_2_11"
+    }
+    Orange {
+      translation 14.357609684939627 -2.196764578242541 0.044686080000000045
+      name "Orange_5_2_12"
+    }
+    Orange {
+      translation 14.54095593702337 -1.3816792519517023 0.044686080000000045
+      name "Orange_5_2_13"
+    }
+    Orange {
+      translation 15.533363368167599 -2.2911043579063026 0.044686080000000045
+      name "Orange_5_2_14"
+    }
+    Orange {
+      translation 16.3049960272372 3.0532739102075768 0.044686080000000045
+      name "Orange_5_3_0"
+    }
+    Orange {
+      translation 13.364652338384108 1.8398302592482128 0.044686080000000045
+      name "Orange_5_3_1"
+    }
+    Orange {
+      translation 15.856672808987755 3.512461321729262 0.044686080000000045
+      rotation 0.2556741531223843 0.9644315179738243 -0.06710122624704104 2.66854896611771
+      name "Orange_5_3_2"
+    }
+    Orange {
+      translation 13.667308246097903 4.538867555297627 0.044686080000000045
+      name "Orange_5_3_3"
+    }
+    Orange {
+      translation 13.651240231958713 2.603684220009724 0.044686080000000045
+      name "Orange_5_3_4"
+    }
+    Orange {
+      translation 13.175545223586024 1.302516341560812 0.044686080000000045
+      name "Orange_5_3_5"
+    }
+    Orange {
+      translation 15.87112630790162 3.394230434901724 0.044686080000000045
+      name "Orange_5_3_6"
+    }
+    Orange {
+      translation 13.102615966884247 2.856651768042836 0.044686080000000045
+      name "Orange_5_3_7"
+    }
+    Orange {
+      translation 16.0537732157918 1.455769743459378 0.044686080000000045
+      name "Orange_5_3_8"
+    }
+    Orange {
+      translation 13.644545311060455 3.440278311548368 0.044686080000000045
+      name "Orange_5_3_9"
+    }
+    Orange {
+      translation 13.535252048197393 4.860353032429099 0.044686080000000045
+      name "Orange_5_3_10"
+    }
+    Orange {
+      translation 15.82453296920988 2.459648141580875 0.044686080000000045
+      name "Orange_5_3_11"
+    }
+    Orange {
+      translation 14.747735031067409 1.4532621427937362 0.044686080000000045
+      name "Orange_5_3_12"
+    }
+    Orange {
+      translation 14.538709337795298 1.6669622742331585 0.044686080000000045
+      name "Orange_5_3_13"
+    }
+    Orange {
+      translation 23.684589129561278 3.5902308386650725 0.044686080000000045
+      rotation -0.015601223367350266 -0.9129467492412955 -0.40778037578970516 0.5543517756130479
+      name "Orange_5_3_14"
+    }
+    Orange {
+      translation 13.153176604749406 7.828751976820849 0.044686080000000045
+      name "Orange_5_4_0"
+    }
+    Orange {
+      translation 15.249838372107737 7.294193558630432 0.044686080000000045
+      name "Orange_5_4_1"
+    }
+    Orange {
+      translation 13.26045343779908 8.325803959144265 0.044686080000000045
+      rotation 0.9177386294631031 -0.29446971227490293 -0.2665396716136664 -2.6794030648056437
+      name "Orange_5_4_2"
+    }
+    Orange {
+      translation 16.231833876377024 10.429598184990963 0.044686080000000045
+      name "Orange_5_4_3"
+    }
+    Orange {
+      translation 14.201879340972907 7.7560100015569455 0.044686080000000045
+      name "Orange_5_4_4"
+    }
+    Orange {
+      translation 14.349125777272619 9.3791976745113 0.044686080000000045
+      name "Orange_5_4_5"
+    }
+    Orange {
+      translation 14.93337913962862 10.510307623571153 0.044686080000000045
+      name "Orange_5_4_6"
+    }
+    Orange {
+      translation 17.06373881504812 9.131038290247108 0.044686080000000045
+      rotation -0.7886902946231962 -0.6136509956414148 -0.03741757228196908 0.9978956151199387
+      name "Orange_5_4_7"
+    }
+    Orange {
+      translation 16.784164640572868 9.842629905643097 0.044686080000000045
+      name "Orange_5_4_8"
+    }
+    Orange {
+      translation 14.532960941127142 7.961036182953575 0.044686080000000045
+      name "Orange_5_4_9"
+    }
+    Orange {
+      translation 14.392256746770924 10.015491677983883 0.044686080000000045
+      name "Orange_5_4_10"
+    }
+    Orange {
+      translation 14.449587446735329 8.510250454092386 0.044686080000000045
+      name "Orange_5_4_11"
+    }
+    Orange {
+      translation 15.8168415987637 7.620086611401067 0.044686080000000045
+      name "Orange_5_4_12"
+    }
+    Orange {
+      translation 15.966816515694163 10.866863944292351 0.044686080000000045
+      name "Orange_5_4_13"
+    }
+    Orange {
+      translation 14.217232396018268 9.759266482255137 0.044686080000000045
+      rotation -0.6371866214152706 0.19585286415320602 0.7454091930559874 -2.950468210481425
+      name "Orange_5_4_14"
+    }
+    Orange {
+      translation 14.702552739648414 17.362285612809213 0.044686080000000045
+      name "Orange_5_5_0"
+    }
+    Orange {
+      translation 13.423967088294901 14.64300209933604 0.044686080000000045
+      name "Orange_5_5_1"
+    }
+    Orange {
+      translation 15.179549988083428 14.227157107187033 0.044686080000000045
+      name "Orange_5_5_2"
+    }
+    Orange {
+      translation 14.780499402632213 14.159192405851806 0.044686080000000045
+      rotation -0.6938783614550799 -0.7200922298597685 4.881848187439295e-14 1.627942460321238
+      name "Orange_5_5_3"
+    }
+    Orange {
+      translation 15.518693911876943 13.887223485008905 0.044686080000000045
+      name "Orange_5_5_4"
+    }
+    Orange {
+      translation 17.284378871492077 12.141158925723845 0.044686080000000045
+      rotation 0.8339399843998281 -0.5067612307528665 0.2184883461996413 2.0572606127972293
+      name "Orange_5_5_5"
+    }
+    Orange {
+      translation 15.684493709258245 15.657338753873306 0.044686080000000045
+      rotation 0.3993260573075909 0.7157156178605957 -0.572965840435187 -2.580087565563629
+      name "Orange_5_5_6"
+    }
+    Orange {
+      translation 14.85852983075409 16.02207711623438 0.044686080000000045
+      rotation -0.29913941853637244 0.9540586917145892 0.016959393903293995 2.787815926932452
+      name "Orange_5_5_7"
+    }
+    Orange {
+      translation 17.275349580531177 16.496581646694462 0.044686080000000045
+      rotation 0.7216892262031445 0.6911332917827179 -0.038722522798643313 -2.8481989154558405
+      name "Orange_5_5_8"
+    }
+    Orange {
+      translation 18.581131642876116 18.08285632171058 0.044686080000000045
+      rotation -0.5761733496967696 0.27495658149311303 0.7696902944644847 2.5789167630870407
+      name "Orange_5_5_9"
+    }
+    Orange {
+      translation 18.29277866407267 10.57514497600246 0.044686080000000045
+      rotation -0.1916469228501183 0.6377989406152005 0.7459785307314206 -2.575929047850063
+      name "Orange_5_5_10"
+    }
+    Orange {
+      translation 16.298129599355576 14.14657901248004 0.044686080000000045
+      name "Orange_5_5_11"
+    }
+    Orange {
+      translation 12.896833913426134 14.033207993829338 0.044686080000000045
+      name "Orange_5_5_12"
+    }
+    Orange {
+      translation 16.1853487630468 12.82164712820941 0.044686080000000045
+      rotation 0.3659365088398548 0.9245405523163766 0.10637311042095321 2.5893273296612334
+      name "Orange_5_5_13"
+    }
+    Orange {
+      translation 14.166727032418368 13.788257314729371 0.044686080000000045
+      rotation 0.997271346050067 -0.07365782152064834 0.004938388028510363 -2.4173443179765384
+      name "Orange_5_5_14"
+    }
+  ]
+}
+DEF APPLE_PILE Pose {
+  translation -3 0 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+        emissiveColor 0.35 0.05 0.05
+      }
+      geometry Plane {
+        size 3 3
+      }
+    }
+  ]
+}
+DEF ORANGE_PILE Pose {
+  translation 3 0 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.45 0.05
+        roughness 1
+        emissiveColor 0.25 0.12 0.02
+      }
+      geometry Plane {
+        size 3 3
+      }
+    }
+  ]
+}
+Orange {
+  translation 6.038295643491326 -3.4418325643984056 0.044686080000000045
+  rotation 0.5860683677503823 -0.459505146739407 0.6673671316767095 -2.964311376953818
+}
+PileFlagOrangeV2 {
+  translation 3 0 0
+  scale 1.5 1.5 1.5
+}
+PileFlagAppleV2 {
+  translation -3 0 0
+  rotation 0 0 1 3.14159
+  scale 1.5 1.5 1.5
+}
+Lamloum {
+  translation -11 -12 0
+  rotation 0 0 1 0
+  name "Lamloum_01"
+  controller "lamloum_final"
+  supervisor FALSE
+}
+Lamloum {
+  translation -11 -6 0
+  rotation 0 0 1 0
+  name "Lamloum_02"
+  controller "lamloum_final"
+  supervisor FALSE
+}
+Lamloum {
+  translation 11 -12 0
+  rotation 0 0 1 3.141593
+  name "Lamloum_03"
+  controller "lamloum_final"
+  supervisor FALSE
+}
+Lamloum {
+  translation 11 -6 0
+  rotation 0 0 1 3.141593
+  name "Lamloum_04"
+  controller "lamloum_final"
+  supervisor FALSE
+}

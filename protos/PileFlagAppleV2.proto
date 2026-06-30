@@ -1,0 +1,164 @@
+#VRML_SIM R2025a utf8
+
+PROTO PileFlagAppleV2 [
+  field SFVec3f    translation  0 0 0
+  field SFRotation rotation     0 0 1 0
+  field SFString   name         "APPLE_PILE_FLAG_V2"
+
+  field SFVec3f    scale        2.6 2.6 2.6
+
+  field SFFloat    poleHeight   1.05
+  field SFFloat    poleRadius   0.015
+  field SFFloat    topperRadius 0.055
+
+  field SFVec3f    poleCenter   0 0 0.525
+  field SFVec3f    topperCenter 0 0 1.05
+
+  field SFVec3f    boardSize    1.55 0.018 0.95
+  field SFVec3f    boardCenter  0.78 0 0.78
+
+  # 5 vertical stripes: each 0.19 in X => spans 0.95 inside board height is full
+  field SFVec3f    stripeSize   0.19 0.020 0.95
+
+  field SFVec3f    frameTopBotB 1.58 0.024 0.025
+  field SFVec3f    frameSidesB  0.025 0.024 0.98
+
+  field SFVec3f    frameTopBotW 1.54 0.022 0.018
+  field SFVec3f    frameSidesW  0.018 0.022 0.94
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+
+    children [
+      Transform {
+        scale IS scale
+        children [
+          Group {
+            children [
+              # Pole
+              Transform {
+                translation IS poleCenter
+                children [
+                  Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0.02 0.02 0.02
+                        shininess 0.05
+                      }
+                    }
+                    geometry Cylinder {
+                      radius IS poleRadius
+                      height IS poleHeight
+                    }
+                  }
+                ]
+              }
+
+              # Top ball (bright red)
+              Transform {
+                translation IS topperCenter
+                children [
+                  Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 1.0 0.0 0.0
+                        emissiveColor 0.35 0.0 0.0
+                        shininess 0.10
+                      }
+                    }
+                    geometry Sphere { radius IS topperRadius }
+                  }
+                ]
+              }
+
+              # =================== Board 1 ===================
+              Transform {
+                translation IS boardCenter
+                children [
+                  Group {
+                    children [
+                      # Base board (bright red - stronger emissive)
+                      Shape {
+                        appearance Appearance {
+                          material Material {
+                            diffuseColor 1.0 0.0 0.0
+                            emissiveColor 0.26 0.0 0.0
+                            shininess 0.03
+                          }
+                        }
+                        geometry Box { size IS boardSize }
+                      }
+
+                      # Black frame (outer)
+                      Transform { translation 0 0 0.475 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameTopBotB } } ] }
+                      Transform { translation 0 0 -0.475 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameTopBotB } } ] }
+                      Transform { translation 0.775 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameSidesB } } ] }
+                      Transform { translation -0.775 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameSidesB } } ] }
+
+                      # White border (inner)
+                      Transform { translation 0 0 0.466 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameTopBotW } } ] }
+                      Transform { translation 0 0 -0.466 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameTopBotW } } ] }
+                      Transform { translation 0.766 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameSidesW } } ] }
+                      Transform { translation -0.766 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameSidesW } } ] }
+
+                      # 5 vertical stripes (black/red alternating)
+                      Transform { translation 0.38 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation 0.19 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 0 0 emissiveColor 0.26 0 0 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation 0.00 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation -0.19 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 0 0 emissiveColor 0.26 0 0 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation -0.38 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                    ]
+                  }
+                ]
+              }
+
+              # =================== Board 2 (90 deg) ===================
+              Transform {
+                translation IS boardCenter
+                rotation 0 0 1 1.57079632679
+                children [
+                  Group {
+                    children [
+                      Shape {
+                        appearance Appearance {
+                          material Material {
+                            diffuseColor 1.0 0.0 0.0
+                            emissiveColor 0.26 0.0 0.0
+                            shininess 0.03
+                          }
+                        }
+                        geometry Box { size IS boardSize }
+                      }
+
+                      Transform { translation 0 0 0.475 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameTopBotB } } ] }
+                      Transform { translation 0 0 -0.475 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameTopBotB } } ] }
+                      Transform { translation 0.775 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameSidesB } } ] }
+                      Transform { translation -0.775 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS frameSidesB } } ] }
+
+                      Transform { translation 0 0 0.466 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameTopBotW } } ] }
+                      Transform { translation 0 0 -0.466 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameTopBotW } } ] }
+                      Transform { translation 0.766 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameSidesW } } ] }
+                      Transform { translation -0.766 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 emissiveColor 0.25 0.25 0.25 } } geometry Box { size IS frameSidesW } } ] }
+
+                      Transform { translation 0.38 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation 0.19 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 0 0 emissiveColor 0.26 0 0 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation 0.00 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation -0.19 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 0 0 emissiveColor 0.26 0 0 } } geometry Box { size IS stripeSize } } ] }
+                      Transform { translation -0.38 0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size IS stripeSize } } ] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+
+    boundingObject NULL
+    physics NULL
+  }
+}

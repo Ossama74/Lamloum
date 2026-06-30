@@ -1,0 +1,41 @@
+#VRML_SIM R2025a utf8
+
+PROTO Orange [
+  field SFVec3f    translation  0 0 0
+  field SFRotation  rotation     0 0 1 0
+  field SFString    name         "orange"
+]
+{
+  Solid {
+    translation IS translation
+    rotation    IS rotation
+    name        IS name
+    contactMaterial "Fruit"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 1.0 0.4 0.0
+          roughness 0.8
+          metalness 0.0
+        }
+        geometry DEF FRUIT_GEOM Sphere {
+          radius 0.045
+        }
+      }
+      Transform {
+        translation 0 0 0.045
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.1 0.2 0.1 }
+            geometry Sphere { radius 0.005 }
+          }
+        ]
+      }
+    ]
+    boundingObject USE FRUIT_GEOM
+    physics Physics {
+      mass 0.2
+      damping Damping { linear 0.2 angular 0.6 }
+    }
+  }
+}
